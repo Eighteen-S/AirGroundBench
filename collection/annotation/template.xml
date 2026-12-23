@@ -1,0 +1,158 @@
+<View style="width: 100%; background: #f5f5f5; font-family: sans-serif; font-size: 0;">
+  
+  <Style>
+    /* ========== 区域分隔 ========== */
+    .section { background: #fff; margin-bottom: 0px; }
+    
+    /* ========== 标题样式 ========== */
+    .header { font-size: 15px !important; font-weight: bold; margin: 0 !important; padding: 0px !important; text-align: center; background: #e8e8e8; line-height: 1 !important; }
+    .header h1, .header h2, .header h3, .header h4 { margin: 0 !important; padding: 0 !important; line-height: inherit !important; font-size: inherit !important; }
+
+    /* ========== 强制压缩 Label Studio 组件间距 ========== */
+    .lsf-labels, .lsf-labels__list { margin: 0 !important; padding: 0 !important; }
+    .lsf-label { margin: 1px !important; padding: 2px 6px !important; font-size: 12px !important; }
+    .lsf-main-view__annotation { padding: 0 !important; margin: 0 !important; }
+
+    /* ========== 行容器 ========== */
+    .row { white-space: nowrap; margin-bottom: 2px; }
+    .row:last-child { margin-bottom: 0; }
+
+    /* ========== 分组系统 ========== */
+    .group { display: inline-block; vertical-align: top; padding: 2px 6px; box-sizing: border-box; border-radius: 4px; margin-right: 6px; white-space: nowrap; }
+    .group:last-child { margin-right: 0; }
+    .group-title { font-size: 14px; font-weight: bold; margin-bottom: 0px; padding-bottom: 2px; }
+    .group-hint { font-size: 12px; color: #666; margin-bottom: 1px; }
+    
+    /* 分组颜色主题 */
+    .grp-green  { background: #E8F5E9; } .grp-green .group-title { color: #2E7D32; border-bottom: 1px solid #A5D6A7; }
+    .grp-blue   { background: #E3F2FD; } .grp-blue .group-title { color: #1976D2; border-bottom: 1px solid #90CAF9; }
+    .grp-orange { background: #FFF3E0; } .grp-orange .group-title { color: #F57C00; border-bottom: 1px solid #FFCC80; }
+    .grp-purple { background: #F3E5F5; } .grp-purple .group-title { color: #7B1FA2; border-bottom: 1px solid #CE93D8; }
+    .grp-cyan   { background: #E0F7FA; } .grp-cyan .group-title { color: #00838F; border-bottom: 1px solid #80DEEA; }
+    .grp-pink   { background: #FCE4EC; } .grp-pink .group-title { color: #C2185B; border-bottom: 1px solid #F48FB1; }
+
+    /* ========== 子项样式 ========== */
+    .sub-item { display: inline-block; vertical-align: top; margin-right: 10px; min-width: 60px; }
+    .sub-item:last-child { margin-right: 0; }
+    .sub-label { font-size: 14px; font-weight: bold; color: #333; margin-bottom: 2px; }
+
+    /* ========== 强制 Text 组件继承父容器字号 ========== */
+    .lsf-richtext__container, .lsf-richtext__text, .lsf-richtext__content {
+        font-size: inherit !important;
+        line-height: inherit !important;
+        color: inherit !important;
+        font-weight: inherit !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* ========== 选项紧凑化 ========== */
+    .htx-choice, .lsf-choice__item { font-size: 13px !important; padding: 0 2px !important; margin: 0 0 -1px 0 !important; min-height: 19px !important; height: 19px !important; display: flex !important; align-items: center !important; }
+    .htx-choice-label, .lsf-choice__label, .ant-checkbox-wrapper span { font-size: 13px !important; line-height: 1.1 !important; padding-left: 4px !important; display: inline-block !important; }
+    .ant-checkbox-inner, .ant-radio-inner { width: 13px !important; height: 13px !important; }
+
+    /* ========== 强力隐藏自动快捷键提示 ========== */
+    [class*="hotkey"], [class*="tag"], .lsf-choice__hotkey, .ant-tag {
+      display: none !important;
+      opacity: 0 !important;
+      width: 0 !important;
+      pointer-events: none !important;
+    }
+  </Style>
+  
+  <!-- Images -->
+  <View className="section" style="font-size: 0;">
+    <View style="width: 50%; display: inline-block; vertical-align: top; box-sizing: border-box; font-size: 14px;">
+      <View className="header"><Header name="h_uav" value="无人机视角"/></View>
+      <View style="text-align: center; padding: 2px;"><Image name="uav_img" value="$uav_image" zoom="false" zoomControl="false"/></View>
+      <View style="padding: 2px 8px; background: #fafafa;">
+        <RectangleLabels name="uav_box" toName="uav_img" strokeWidth="2">
+          <Label value="A" background="#E53935"/><Label value="B" background="#1E88E5"/><Label value="C" background="#43A047"/><Label value="DA" background="#FB8C00"/><Label value="UGV" background="#FDD835"/>
+        </RectangleLabels>
+      </View>
+    </View>
+    <View style="width: 50%; display: inline-block; vertical-align: top; box-sizing: border-box; font-size: 14px;">
+      <View className="header"><Header name="h_ugv" value="地面车辆视角"/></View>
+      <View style="text-align: center; padding: 2px;"><Image name="ugv_img" value="$ugv_image" zoom="false" zoomControl="false"/></View>
+      <View style="padding: 2px 8px; background: #fafafa;">
+        <RectangleLabels name="ugv_box" toName="ugv_img" strokeWidth="2">
+          <Label value="A" background="#E53935"/><Label value="B" background="#1E88E5"/><Label value="C" background="#43A047"/><Label value="DG" background="#8E24AA"/>
+        </RectangleLabels>
+      </View>
+    </View>
+  </View>
+
+  <!-- Annotation controls -->
+  <View className="section" style="padding: 2px 8px; font-size: 12px;">
+    
+    <!-- Row 1: 1-0 Keys -->
+    <View className="row">
+      <!-- Size comparison -->
+      <View className="group grp-green">
+        <View className="group-title"><Text name="g_size" value="尺寸比较"/></View>
+        <View className="group-hint"><Text name="h_size" value="比大小"/></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_size_ab" value="A与B"/></View><Choices name="size_ab" toName="uav_img" choice="single" showInline="false"><Choice value="A大" hotkey="1"/><Choice value="相当" hotkey="q"/><Choice value="B大" hotkey="a"/><Choice value="难说" hotkey="z"/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_size_ac" value="A与C"/></View><Choices name="size_ac" toName="uav_img" choice="single" showInline="false"><Choice value="A大" hotkey="2"/><Choice value="相当" hotkey="w"/><Choice value="C大" hotkey="s"/><Choice value="难说" hotkey="x"/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_size_bc" value="B与C"/></View><Choices name="size_bc" toName="uav_img" choice="single" showInline="false"><Choice value="B大" hotkey="3"/><Choice value="相当" hotkey="e"/><Choice value="C大" hotkey="d"/><Choice value="难说" hotkey="c"/></Choices></View>
+      </View>
+      <!-- Distance comparison -->
+      <View className="group grp-blue">
+        <View className="group-title"><Text name="g_dist" value="距离比较"/></View>
+        <View className="group-hint"><Text name="h_dist" value="谁离C更近"/></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_dist" value="A与B"/></View><Choices name="dist_to_c" toName="uav_img" choice="single" showInline="false"><Choice value="A近" hotkey="4"/><Choice value="相当" hotkey="r"/><Choice value="B近" hotkey="f"/><Choice value="难说" hotkey="v"/></Choices></View>
+      </View>
+      <!-- Left and right -->
+      <View className="group grp-orange">
+        <View className="group-title"><Text name="g_lr" value="左右位置（UGV视角）"/></View>
+        <View className="group-hint"><Text name="h_lr" value="UGV视角，判断物体左右关系"/></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_lr_ab" value="A在B的"/></View><Choices name="lr_ab" toName="uav_img" choice="single" showInline="false"><Choice value="左" hotkey="5"/><Choice value="对齐" hotkey="t"/><Choice value="右" hotkey="g"/><Choice value="难说" hotkey="b"/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_lr_ac" value="A在C的"/></View><Choices name="lr_ac" toName="uav_img" choice="single" showInline="false"><Choice value="左" hotkey="6"/><Choice value="对齐" hotkey="y"/><Choice value="右" hotkey="h"/><Choice value="难说" hotkey="n"/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_lr_bc" value="B在C的"/></View><Choices name="lr_bc" toName="uav_img" choice="single" showInline="false"><Choice value="左" hotkey="7"/><Choice value="对齐" hotkey="u"/><Choice value="右" hotkey="j"/><Choice value="难说" hotkey="m"/></Choices></View>
+      </View>
+      <!-- Front and back -->
+      <View className="group grp-purple">
+        <View className="group-title"><Text name="g_fb" value="前后位置（UGV视角）"/></View>
+        <View className="group-hint"><Text name="h_fb" value="UGV视角，判断物体前后关系"/></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_fb_ab" value="A在B的"/></View><Choices name="fb_ab" toName="uav_img" choice="single" showInline="false"><Choice value="前" hotkey="8"/><Choice value="对齐" hotkey="i"/><Choice value="后" hotkey="k"/><Choice value="难说" hotkey=","/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_fb_ac" value="A在C的"/></View><Choices name="fb_ac" toName="uav_img" choice="single" showInline="false"><Choice value="前" hotkey="9"/><Choice value="对齐" hotkey="o"/><Choice value="后" hotkey="l"/><Choice value="难说" hotkey="."/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_fb_bc" value="B在C的"/></View><Choices name="fb_bc" toName="uav_img" choice="single" showInline="false"><Choice value="前" hotkey="0"/><Choice value="对齐" hotkey="p"/><Choice value="后" hotkey=";"/><Choice value="难说" hotkey="/"/></Choices></View>
+      </View>
+    </View>
+
+    <!-- Row 2: Shift + Keys -->
+    <View className="row">
+      <!-- Proximity -->
+      <View className="group grp-cyan">
+        <View className="group-title"><Text name="g_closer" value="目标离谁更近"/></View>
+        <View className="group-hint"><Text name="h_closer" value="目标物体离谁更近"/></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_closer_a" value="物体A"/></View><Choices name="closer_a" toName="uav_img" choice="single" showInline="false"><Choice value="UAV" hotkey="shift+1"/><Choice value="UGV" hotkey="shift+q"/><Choice value="相当" hotkey="shift+a"/><Choice value="难说" hotkey="shift+z"/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_closer_b" value="物体B"/></View><Choices name="closer_b" toName="uav_img" choice="single" showInline="false"><Choice value="UAV" hotkey="shift+2"/><Choice value="UGV" hotkey="shift+w"/><Choice value="相当" hotkey="shift+s"/><Choice value="难说" hotkey="shift+x"/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_closer_c" value="物体C"/></View><Choices name="closer_c" toName="uav_img" choice="single" showInline="false"><Choice value="UAV" hotkey="shift+3"/><Choice value="UGV" hotkey="shift+e"/><Choice value="相当" hotkey="shift+d"/><Choice value="难说" hotkey="shift+c"/></Choices></View>
+      </View>
+      <!-- Object bearing -->
+      <View className="group grp-orange">
+        <View className="group-title"><Text name="g_tdir" value="目标在UGV的方位"/></View>
+        <View className="group-hint"><Text name="h_tdir" value="UGV视角，目标在哪个方向"/></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_tdir_a" value="物体A"/></View><Choices name="tdir_a" toName="uav_img" choice="single" showInline="false"><Choice value="正前方" hotkey="shift+4"/><Choice value="身后" hotkey="shift+r"/><Choice value="左边" hotkey="shift+f"/><Choice value="右边" hotkey="shift+v"/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_tdir_b" value="物体B"/></View><Choices name="tdir_b" toName="uav_img" choice="single" showInline="false"><Choice value="正前方" hotkey="shift+5"/><Choice value="身后" hotkey="shift+t"/><Choice value="左边" hotkey="shift+g"/><Choice value="右边" hotkey="shift+b"/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_tdir_c" value="物体C"/></View><Choices name="tdir_c" toName="uav_img" choice="single" showInline="false"><Choice value="正前方" hotkey="shift+6"/><Choice value="身后" hotkey="shift+y"/><Choice value="左边" hotkey="shift+h"/><Choice value="右边" hotkey="shift+n"/></Choices></View>
+      </View>
+      <!-- Viewpoint transformation -->
+      <View className="group grp-pink">
+        <View className="group-title"><Text name="g_view" value="从A的位置看"/></View>
+        <View className="group-hint"><Text name="h_view" value="站在A面向UGV"/></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_view_b" value="B在你的"/></View><Choices name="view_b_dir" toName="uav_img" choice="single" showInline="false"><Choice value="正前方" hotkey="shift+7"/><Choice value="身后" hotkey="shift+u"/><Choice value="左边" hotkey="shift+j"/><Choice value="右边" hotkey="shift+m"/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_view_closer" value="B和C谁更近"/></View><Choices name="view_closer" toName="uav_img" choice="single" showInline="false"><Choice value="B近" hotkey="shift+8"/><Choice value="C近" hotkey="shift+i"/><Choice value="相当" hotkey="shift+k"/><Choice value="难说" hotkey="shift+,"/></Choices></View>
+      </View>
+      <!-- UGV localization -->
+      <View className="group grp-green">
+        <View className="group-title"><Text name="g_loc" value="UGV相对位置"/></View>
+        <View className="group-hint"><Text name="h_loc" value="连线方向：站在A面向B"/></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_loc_line" value="在AB连线的"/></View><Choices name="loc_ab_line" toName="uav_img" choice="single" showInline="false"><Choice value="左侧" hotkey="shift+9"/><Choice value="右侧" hotkey="shift+o"/><Choice value="线上" hotkey="shift+l"/><Choice value="难说" hotkey="shift+."/></Choices></View>
+        <View className="sub-item"><View className="sub-label"><Text name="l_loc_tri" value="在ABC三角形的"/></View><Choices name="loc_abc_tri" toName="uav_img" choice="single" showInline="false"><Choice value="内部" hotkey="shift+0"/><Choice value="外部" hotkey="shift+p"/><Choice value="边界" hotkey="shift+;"/><Choice value="难说" hotkey="shift+/"/></Choices></View>
+      </View>
+    </View>
+
+  </View>
+
+</View>

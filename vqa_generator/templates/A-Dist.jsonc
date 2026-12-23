@@ -1,0 +1,191 @@
+[
+
+  {
+    "id": "A-Dist_AD",
+    "difficulty": "easy",
+    "objects": {},
+    "filters": [],
+    "compute": {
+      "dist": "get_distance(uav, ugv, '3d')",
+      "result": "classify_value(dist, [20, 40, 70], ['very_close', 'close', 'medium', 'far'])"
+    },
+    "questions": [
+      "Combining aerial and ground perspectives, what is the approximate distance between the UAV and UGV?",
+      "Based on both UAV and UGV viewpoints, estimate how far apart the two agents are.",
+      "Looking at both the aerial view and ground-level view, how would you describe the distance between the drone and the ground vehicle?"
+    ],
+    "options": [
+      [
+        [
+          "Very close (less than 20 meters)",
+          "Close (20-40 meters)",
+          "Medium distance (40-70 meters)",
+          "Far apart (more than 70 meters)"
+        ],
+        [
+          "Within 20m - they are very close",
+          "Between 20m and 40m - relatively close",
+          "Between 40m and 70m - moderate distance",
+          "Over 70m - quite far"
+        ]
+      ]
+    ],
+    "answer": ["result=='very_close'", "result=='close'", "result=='medium'", "result=='far'"]
+  },
+
+  {
+    "id": "A-Dist_AH",
+    "difficulty": "easy",
+    "objects": {},
+    "filters": [],
+    "compute": {
+      "height": "get_distance(uav, ugv, 'vertical')",
+      "result": "classify_value(height, [15, 30, 50], ['low', 'medium', 'high', 'very_high'])"
+    },
+    "questions": [
+      "Based on both perspectives, how high is the UAV flying above the UGV?",
+      "Combining the aerial and ground views, estimate the altitude difference between the drone and the ground vehicle.",
+      "Looking at both viewpoints, what is the approximate height of the UAV relative to the UGV's position?"
+    ],
+    "options": [
+      [
+        [
+          "Low altitude (less than 15 meters above ground)",
+          "Medium altitude (15-30 meters)",
+          "High altitude (30-50 meters)",
+          "Very high altitude (over 50 meters)"
+        ],
+        [
+          "Flying low - within 15 meters of the ground",
+          "Moderate height - between 15m and 30m",
+          "Significant height - between 30m and 50m",
+          "High altitude - more than 50m above ground"
+        ]
+      ]
+    ],
+    "answer": ["result=='low'", "result=='medium'", "result=='high'", "result=='very_high'"]
+  },
+
+  {
+    "id": "A-Dist_AO",
+    "difficulty": "medium",
+    "objects": {},
+    "filters": [],
+    "compute": {
+      "result": "get_bearing_label(uav, ugv, x_thresh=5, y_thresh=5)",
+      "all_bearings": "['directly overhead', 'directly in front', 'directly behind', 'directly to the left', 'directly to the right', 'in front and to the left', 'in front and to the right', 'behind and to the left', 'behind and to the right']",
+      "wrong": "sample_distractors(result, all_bearings, 3)"
+    },
+    "questions": [
+      "In which direction relative to the UGV is the UAV located in the sky?",
+      "Standing at the ground vehicle's position and looking at the sky, where is the drone relative to the vehicle's forward axis?",
+      "Along the UGV's driving direction, which way is the UAV positioned in the sky?"
+    ],
+    "options": [
+      [
+        ["Positioned {result}", "Positioned {wrong[0]}", "Positioned {wrong[1]}", "Positioned {wrong[2]}"],
+        ["The UAV is {result}", "The UAV is {wrong[0]}", "The UAV is {wrong[1]}", "The UAV is {wrong[2]}"],
+        ["Located {result} of the UGV", "Located {wrong[0]} of the UGV", "Located {wrong[1]} of the UGV", "Located {wrong[2]} of the UGV"]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  },
+
+  {
+    "id": "A-Dist_TD",
+    "difficulty": "easy",
+    "objects": { "obj0": { "pool": "all_objects" } },
+    "filters": [],
+    "compute": {
+      "metric": "random_choice('3d', 'horizontal')",
+      "metric_name": "if_else(metric=='horizontal', 'horizontal', '3D')",
+      "dist_uav": "get_distance(obj0, uav, metric)",
+      "dist_ugv": "get_distance(obj0, ugv, metric)",
+      "diff": "dist_uav - dist_ugv",
+      "result": "classify_value(diff, [-5, 5], ['closer_to_uav', 'equidistant', 'closer_to_ugv'])"
+    },
+    "questions": [
+      "Considering {metric_name} distance, is the object in the {obj0.either_mark} box closer to the UAV or the UGV?",
+      "Combining both perspectives, which agent is nearer to the {obj0.either_mark} box in terms of {metric_name} distance?",
+      "From the aerial and ground views, determine whether the object in {obj0.either_mark} box is closer to the drone or the ground vehicle ({metric_name} distance)."
+    ],
+    "options": [
+      [
+        [
+          "Closer to the UAV (drone)",
+          "Closer to the UGV (ground vehicle)",
+          "Approximately equidistant from both",
+          "Cannot be determined"
+        ],
+        [
+          "The object is nearer to the UAV",
+          "The object is nearer to the UGV",
+          "The object is about the same distance from both",
+          "Insufficient information"
+        ],
+        [
+          "Nearer to the drone",
+          "Nearer to the ground vehicle",
+          "About the same distance to both",
+          "Unable to determine"
+        ]
+      ]
+    ],
+    "answer": ["result=='closer_to_uav'", "result=='closer_to_ugv'", "result=='equidistant'", "False"]
+  },
+
+  {
+    "id": "A-Dist_TH",
+    "difficulty": "easy",
+    "objects": { "obj0": { "pool": "all_objects" } },
+    "filters": [],
+    "compute": {
+      "obj_z": "get_relative_z(obj0, ugv)",
+      "uav_z": "get_relative_z(uav, ugv)",
+      "ratio": "obj_z / (uav_z + 1e-10)",
+      "result": "classify_value(ratio, [0.2, 0.8, 1.2], ['ground_level', 'mid_level', 'high_level', 'above_uav'])"
+    },
+    "questions": [
+      "What is the height level of the object in the {obj0.either_mark} box relative to the UAV and UGV?",
+      "Combining both views, is the {obj0.either_mark}-marked object at ground level, mid-air, or near the UAV's altitude?",
+      "From both perspectives, estimate the altitude of the object in {obj0.either_mark} box relative to the two agents."
+    ],
+    "options": [
+      [
+        [
+          "Ground level (close to UGV height)",
+          "Mid-level (between UGV and UAV altitudes)",
+          "At an altitude similar to the UAV",
+          "Above the UAV"
+        ],
+        ["Near the ground (UGV level)", "At a height between the vehicle and the drone", "Near the drone's altitude", "Higher than the drone"]
+      ]
+    ],
+    "answer": ["result=='ground_level'", "result=='mid_level'", "result=='high_level'", "result=='above_uav'"]
+  },
+
+  {
+    "id": "A-Dist_TO",
+    "difficulty": "medium",
+    "objects": { "obj0": { "pool": "all_objects" } },
+    "filters": [],
+    "compute": {
+      "result": "get_bearing_label(obj0, ugv, x_thresh=5, y_thresh=5)",
+      "all_bearings": "['directly overhead', 'directly in front', 'directly behind', 'directly to the left', 'directly to the right', 'in front and to the left', 'in front and to the right', 'behind and to the left', 'behind and to the right']",
+      "wrong": "sample_distractors(result, all_bearings, 3)"
+    },
+    "questions": [
+      "Relative to the UGV's driving direction, in which direction is the object in the {obj0.either_mark} box?",
+      "Along the ground vehicle's forward heading, where is the {obj0.either_mark}-marked object located?",
+      "If you were driving the UGV, in what direction (relative to your path) would you see the object in {obj0.either_mark} box?"
+    ],
+    "options": [
+      [
+        ["Positioned {result}", "Positioned {wrong[0]}", "Positioned {wrong[1]}", "Positioned {wrong[2]}"],
+        ["The object is {result}", "The object is {wrong[0]}", "The object is {wrong[1]}", "The object is {wrong[2]}"],
+        ["Located {result} of the UGV", "Located {wrong[0]} of the UGV", "Located {wrong[1]} of the UGV", "Located {wrong[2]} of the UGV"]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  }
+]

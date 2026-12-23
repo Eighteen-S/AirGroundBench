@@ -1,0 +1,263 @@
+[
+
+  {
+    "id": "R-View_TP",
+    "difficulty": "hard",
+    "objects": { "obj0": { "pool": "all_objects_no_agent" }, "obj1": { "pool": "all_objects" } },
+    "filters": [],
+    "compute": {
+      "_": "[obj0.either_mark, obj1.either_mark]",
+      "observer": "create_observer(obj0, look_at=ugv)",
+      "result": "get_bearing_label(obj1, observer, x_thresh=5, y_thresh=5)",
+      "all_bearings": "['directly overhead', 'directly in front', 'directly behind', 'directly to the left', 'directly to the right', 'in front and to the left', 'in front and to the right', 'behind and to the left', 'behind and to the right']",
+      "wrong": "sample_distractors(result, all_bearings, 3)"
+    },
+    "questions": [
+      "Imagine you are standing at the center of the {obj0.mark} box facing the UGV. In which direction is the center of the {obj1.mark} box relative to you?",
+      "If you stood at the position of the center of the {obj0.mark}-boxed object and looked toward the ground vehicle, where would the center of the {obj1.mark}-boxed object be?",
+      "From the perspective of the center of the {obj0.mark} box looking at the UGV, which direction is the center of the {obj1.mark} box?"
+    ],
+    "options": [
+      [
+        ["Positioned {result}", "Positioned {wrong[0]}", "Positioned {wrong[1]}", "Positioned {wrong[2]}"],
+        ["The object is {result}", "The object is {wrong[0]}", "The object is {wrong[1]}", "The object is {wrong[2]}"],
+        [
+          "Located {result} of your position",
+          "Located {wrong[0]} of your position",
+          "Located {wrong[1]} of your position",
+          "Located {wrong[2]} of your position"
+        ]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  },
+
+  {
+    "id": "R-View_TD",
+    "difficulty": "medium",
+    "objects": {
+      "obj0": { "pool": "all_objects" },
+      "obj1": { "pool": "all_objects" },
+      "obj2": { "pool": "all_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "_": "[obj0.either_mark, obj1.either_mark, obj2.either_mark]",
+      "metric": "random_choice('3d', 'horizontal')",
+      "metric_name": "if_else(metric=='horizontal', 'ground-plane', 'straight-line')",
+      "dist1": "get_distance(obj0, obj1, metric)",
+      "dist2": "get_distance(obj0, obj2, metric)",
+      "diff": "dist1 - dist2",
+      "result": "classify_value(diff, [-5, 5], ['obj1_closer', 'equal', 'obj2_closer'])"
+    },
+    "questions": [
+      "Imagine you are standing at the center of the {obj0.mark} box. Which object's center is closer to you in terms of {metric_name} distance: the one in the {obj1.mark} box or the {obj2.mark} box?",
+      "If you were at the position of the center of the {obj0.mark}-boxed object, would the {obj1.mark}-boxed object's center or the {obj2.mark}-boxed object's center be nearer ({metric_name} distance)?",
+      "From the center of the {obj0.mark} box, compare the {metric_name} distances to the centers of {obj1.mark} and {obj2.mark}. Which is closer?"
+    ],
+    "options": [
+      [
+        [
+          "The {obj1.mark} box is closer",
+          "The {obj2.mark} box is closer",
+          "They are approximately the same distance",
+          "Cannot be determined"
+        ],
+        [
+          "The object in {obj1.mark} is nearer",
+          "The object in {obj2.mark} is nearer",
+          "Both are about equidistant",
+          "Insufficient information"
+        ],
+        [
+          "{obj1.mark} is closer to {obj0.mark}",
+          "{obj2.mark} is closer to {obj0.mark}",
+          "Roughly the same distance",
+          "Unable to determine"
+        ]
+      ]
+    ],
+    "answer": ["result=='obj1_closer'", "result=='obj2_closer'", "result=='equal'", "False"]
+  },
+
+  {
+    "id": "R-View_TO",
+    "difficulty": "hard",
+    "objects": {
+      "obj0": { "pool": "all_objects_no_agent" },
+      "obj1": { "pool": "all_objects" },
+      "obj2": { "pool": "all_objects" },
+      "obj3": { "pool": "all_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "_": "[obj0.either_mark, obj1.either_mark, obj2.either_mark, obj3.either_mark]",
+      "observer": "create_observer(obj0, look_at=ugv)",
+      "order": "rank_objects([obj1, obj2, obj3], attr='relative_y', ref=observer, threshold=1.0)",
+      "perms": "permutations([obj1, obj2, obj3])",
+      "alts": "sample_distractors(order, perms, 3)"
+    },
+    "questions": [
+      "Imagine you are standing at the center of the {obj0.mark} box facing the UGV. What is the left-to-right order of the centers of the {obj1.mark}, {obj2.mark}, and {obj3.mark} objects?",
+      "If you stood at the center of the {obj0.mark}-boxed object looking toward the ground vehicle, how would you arrange the centers of {obj1.mark}, {obj2.mark}, and {obj3.mark} from left to right?",
+      "From the perspective of the center of the {obj0.mark} box looking at the UGV, list the centers of {obj1.mark}, {obj2.mark}, and {obj3.mark} in order from your left to your right."
+    ],
+    "options": [
+      [
+        [
+          "Center of {order[0].mark} → {order[1].mark} → {order[2].mark}",
+          "Center of {alts[0][0].mark} → {alts[0][1].mark} → {alts[0][2].mark}",
+          "Center of {alts[1][0].mark} → {alts[1][1].mark} → {alts[1][2].mark}",
+          "Center of {alts[2][0].mark} → {alts[2][1].mark} → {alts[2][2].mark}"
+        ],
+        [
+          "Centers: {order[0].mark}, {order[1].mark}, {order[2].mark}",
+          "Centers: {alts[0][0].mark}, {alts[0][1].mark}, {alts[0][2].mark}",
+          "Centers: {alts[1][0].mark}, {alts[1][1].mark}, {alts[1][2].mark}",
+          "Centers: {alts[2][0].mark}, {alts[2][1].mark}, {alts[2][2].mark}"
+        ],
+        [
+          "From left to right: center of {order[0].mark}, then {order[1].mark}, then {order[2].mark}",
+          "From left to right: center of {alts[0][0].mark}, then {alts[0][1].mark}, then {alts[0][2].mark}",
+          "From left to right: center of {alts[1][0].mark}, then {alts[1][1].mark}, then {alts[1][2].mark}",
+          "From left to right: center of {alts[2][0].mark}, then {alts[2][1].mark}, then {alts[2][2].mark}"
+        ]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  },
+
+  {
+    "id": "R-View_VP",
+    "difficulty": "hard",
+    "objects": {
+      "obj0": { "pool": "all_objects" },
+      "obj1": { "pool": "all_objects" },
+      "obj2": { "pool": "all_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "_": "[obj0.either_mark, obj1.either_mark, obj2.either_mark]",
+      "observer": "create_observer((obj0, obj1), look_at=ugv)",
+      "result": "get_bearing_label(obj2, observer, x_thresh=5, y_thresh=5)",
+      "all_bearings": "['directly overhead', 'directly in front', 'directly behind', 'directly to the left', 'directly to the right', 'in front and to the left', 'in front and to the right', 'behind and to the left', 'behind and to the right']",
+      "wrong": "sample_distractors(result, all_bearings, 3)"
+    },
+    "questions": [
+      "Imagine you are standing at the midpoint between the centers of the {obj0.mark} and {obj1.mark} boxes, facing the UGV. In which direction is the center of the {obj2.mark} box relative to your position?",
+      "If you stood halfway between the centers of the {obj0.mark}-boxed and {obj1.mark}-boxed objects looking toward the ground vehicle, where would the center of the {obj2.mark}-boxed object be?",
+      "From a virtual position between the centers of {obj0.mark} and {obj1.mark} looking at the UGV, which direction is the center of the {obj2.mark} box?"
+    ],
+    "options": [
+      [
+        ["Positioned {result}", "Positioned {wrong[0]}", "Positioned {wrong[1]}", "Positioned {wrong[2]}"],
+        ["The object center is {result}", "The object center is {wrong[0]}", "The object center is {wrong[1]}", "The object center is {wrong[2]}"],
+        [
+          "Located {result} of your position",
+          "Located {wrong[0]} of your position",
+          "Located {wrong[1]} of your position",
+          "Located {wrong[2]} of your position"
+        ]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  },
+
+  {
+    "id": "R-View_VD",
+    "difficulty": "medium",
+    "objects": {
+      "obj0": { "pool": "all_objects" },
+      "obj1": { "pool": "all_objects" },
+      "obj2": { "pool": "all_objects" },
+      "obj3": { "pool": "all_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "_": "[obj0.either_mark, obj1.either_mark, obj2.either_mark, obj3.either_mark]",
+      "observer": "create_observer((obj0, obj1), look_at=ugv)",
+      "metric": "random_choice('3d', 'horizontal')",
+      "metric_name": "if_else(metric=='horizontal', 'ground-plane', 'straight-line')",
+      "dist2": "get_distance(observer, obj2, metric)",
+      "dist3": "get_distance(observer, obj3, metric)",
+      "diff": "dist2 - dist3",
+      "result": "classify_value(diff, [-5, 5], ['obj2_closer', 'equal', 'obj3_closer'])"
+    },
+    "questions": [
+      "Imagine you are standing at the midpoint between the centers of the {obj0.mark} and {obj1.mark} boxes. Which object's center is closer to you: the one in the {obj2.mark} box or the {obj3.mark} box ({metric_name} distance)?",
+      "If you were halfway between the centers of the {obj0.mark}-boxed and {obj1.mark}-boxed objects, would the {obj2.mark}-boxed object's center or the {obj3.mark}-boxed object's center be nearer, considering {metric_name} distance?",
+      "From the virtual position between the centers of {obj0.mark} and {obj1.mark}, compare the {metric_name} distances to the centers of {obj2.mark} and {obj3.mark}. Which center is closer?"
+    ],
+    "options": [
+      [
+        [
+          "The {obj2.mark} box center is closer",
+          "The {obj3.mark} box center is closer",
+          "They are approximately the same distance",
+          "Cannot be determined"
+        ],
+        [
+          "The object center in {obj2.mark} is nearer",
+          "The object center in {obj3.mark} is nearer",
+          "Both centers are about equidistant",
+          "Insufficient information"
+        ],
+        [
+          "{obj2.mark} center is closer to the midpoint",
+          "{obj3.mark} center is closer to the midpoint",
+          "Roughly the same distance",
+          "Unable to determine"
+        ]
+      ]
+    ],
+    "answer": ["result=='obj2_closer'", "result=='obj3_closer'", "result=='equal'", "False"]
+  },
+
+  {
+    "id": "R-View_VO",
+    "difficulty": "hard",
+    "objects": {
+      "obj0": { "pool": "all_objects" },
+      "obj1": { "pool": "all_objects" },
+      "obj2": { "pool": "all_objects" },
+      "obj3": { "pool": "all_objects" },
+      "obj4": { "pool": "all_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "_": "[obj0.either_mark, obj1.either_mark, obj2.either_mark, obj3.either_mark, obj4.either_mark]",
+      "observer": "create_observer((obj0, obj1), look_at=ugv)",
+      "order": "rank_objects([obj2, obj3, obj4], attr='relative_y', ref=observer, threshold=1.0)",
+      "perms": "permutations([obj2, obj3, obj4])",
+      "alts": "sample_distractors(order, perms, 3)"
+    },
+    "questions": [
+      "Imagine you are standing at the midpoint between the centers of the {obj0.mark} and {obj1.mark} boxes, facing the UGV. What is the left-to-right order of the centers of the {obj2.mark}, {obj3.mark}, and {obj4.mark} boxes?",
+      "If you stood halfway between the centers of the {obj0.mark}-boxed and {obj1.mark}-boxed objects looking toward the ground vehicle, how would you arrange the centers of {obj2.mark}, {obj3.mark}, and {obj4.mark} from left to right?",
+      "From the virtual position between the centers of {obj0.mark} and {obj1.mark} looking at the UGV, list the centers of {obj2.mark}, {obj3.mark}, and {obj4.mark} in order from your left to your right."
+    ],
+    "options": [
+      [
+        [
+          "Center of {order[0].mark} → {order[1].mark} → {order[2].mark}",
+          "Center of {alts[0][0].mark} → {alts[0][1].mark} → {alts[0][2].mark}",
+          "Center of {alts[1][0].mark} → {alts[1][1].mark} → {alts[1][2].mark}",
+          "Center of {alts[2][0].mark} → {alts[2][1].mark} → {alts[2][2].mark}"
+        ],
+        [
+          "Centers: {order[0].mark}, {order[1].mark}, {order[2].mark}",
+          "Centers: {alts[0][0].mark}, {alts[0][1].mark}, {alts[0][2].mark}",
+          "Centers: {alts[1][0].mark}, {alts[1][1].mark}, {alts[1][2].mark}",
+          "Centers: {alts[2][0].mark}, {alts[2][1].mark}, {alts[2][2].mark}"
+        ],
+        [
+          "From left to right: center of {order[0].mark}, then {order[1].mark}, then {order[2].mark}",
+          "From left to right: center of {alts[0][0].mark}, then {alts[0][1].mark}, then {alts[0][2].mark}",
+          "From left to right: center of {alts[1][0].mark}, then {alts[1][1].mark}, then {alts[1][2].mark}",
+          "From left to right: center of {alts[2][0].mark}, then {alts[2][1].mark}, then {alts[2][2].mark}"
+        ]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  }
+]

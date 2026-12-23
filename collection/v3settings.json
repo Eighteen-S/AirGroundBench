@@ -1,0 +1,82 @@
+{
+  "SeeDocsAt": "https://github.com/Microsoft/AirSim/blob/main/docs/settings.md",
+  "SettingsVersion": 1.2,
+  "SimMode": "Car",
+  "Vehicles": {
+    "Car1": {
+      "VehicleType": "PhysXCar",
+      "AutoCreate": true,
+      "ViewMode": "FlyWithMe",
+      "Cameras": {
+        "front_center": {
+          "X": 1.0,
+          "Y": 0.0,
+          "Z": -1.5,
+          "Pitch": 0,
+          "Roll": 0,
+          "Yaw": 0,
+          "CaptureSettings": [
+            {
+              "ImageType": 0,
+              "Width": 1920,
+              "Height": 1080,
+              "FOV_Degrees": 90,
+              "Compress": true,
+              "PixelsAsFloat": false
+            },
+            {
+              "ImageType": 1,
+              "Width": 1920,
+              "Height": 1080,
+              "FOV_Degrees": 90,
+              "Compress": false,
+              "PixelsAsFloat": true
+            },
+            {
+              "ImageType": 5,
+              "Width": 1920,
+              "Height": 1080,
+              "FOV_Degrees": 90,
+              "Compress": true,
+              "PixelsAsFloat": false
+            }
+          ]
+        },
+        "top_down": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0,
+          "Pitch": 0,
+          "Roll": 0,
+          "Yaw": 0,
+          "CaptureSettings": [
+            {
+              "ImageType": 0,
+              "Width": 1920,
+              "Height": 1080,
+              "FOV_Degrees": 90,
+              "Compress": true,
+              "PixelsAsFloat": false
+            },
+            {
+              "ImageType": 1,
+              "Width": 1920,
+              "Height": 1080,
+              "FOV_Degrees": 90,
+              "Compress": false,
+              "PixelsAsFloat": true
+            },
+            {
+              "ImageType": 5,
+              "Width": 1920,
+              "Height": 1080,
+              "FOV_Degrees": 90,
+              "Compress": true,
+              "PixelsAsFloat": false
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,356 @@
+[
+
+  {
+    "id": "A-Match_M1_a",
+    "difficulty": "easy",
+    "objects": {
+      "query": { "pool": "uav_objects" },
+      "opt0": { "pool": "ugv_objects" },
+      "opt1": { "pool": "ugv_objects" },
+      "opt2": { "pool": "ugv_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "can_match": "query.in_both_views",
+      "show_match": "random_choice(True, False)",
+      "has_match": "can_match and show_match",
+      "answer_obj": "if_else(has_match, query, opt2)",
+      "shuffled": "shuffle(opt0, opt1, answer_obj)"
+    },
+    "questions": [
+      "In Image 1 (UAV view), an object is marked with a {query.uav_mark} box. In Image 2 (UGV view), candidate objects are marked with {shuffled[0].ugv_mark}, {shuffled[1].ugv_mark}, and {shuffled[2].ugv_mark} boxes. Which candidate in Image 2 corresponds to the {query.uav_mark}-boxed object in Image 1?",
+      "Observe the object highlighted with a {query.uav_mark} bounding box in the aerial view (Image 1). Among the three candidates marked with {shuffled[0].ugv_mark}, {shuffled[1].ugv_mark}, and {shuffled[2].ugv_mark} boxes in the ground view (Image 2), identify which one is the same object.",
+      "Using both UAV (Image 1) and UGV (Image 2) perspectives, match the {query.uav_mark}-boxed object to one of the candidates ({shuffled[0].ugv_mark}, {shuffled[1].ugv_mark}, {shuffled[2].ugv_mark} boxes) in Image 2."
+    ],
+    "options": [
+      [
+        [
+          "The object in the {opt0.ugv_mark} box",
+          "The object in the {opt1.ugv_mark} box",
+          "The object in the {answer_obj.ugv_mark} box"
+        ],
+        [
+          "The {opt0.ugv_mark}-boxed object",
+          "The {opt1.ugv_mark}-boxed object",
+          "The {answer_obj.ugv_mark}-boxed object"
+        ],
+        [
+          "It corresponds to the {opt0.ugv_mark} box",
+          "It corresponds to the {opt1.ugv_mark} box",
+          "It corresponds to the {answer_obj.ugv_mark} box"
+        ]
+      ],
+      [
+        "None of the three marked boxes match",
+        "The query object does not correspond to any of the three candidates",
+        "No match among the given candidates"
+      ]
+    ],
+    "answer": [["False", "False", "has_match"], "not has_match"]
+  },
+  {
+    "id": "A-Match_M1_b",
+    "difficulty": "easy",
+    "objects": {
+      "query": { "pool": "ugv_objects" },
+      "opt0": { "pool": "uav_objects" },
+      "opt1": { "pool": "uav_objects" },
+      "opt2": { "pool": "uav_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "can_match": "query.in_both_views",
+      "show_match": "random_choice(True, False)",
+      "has_match": "can_match and show_match",
+      "answer_obj": "if_else(has_match, query, opt2)",
+      "shuffled": "shuffle(opt0, opt1, answer_obj)"
+    },
+    "questions": [
+      "In Image 2 (UGV view), an object is marked with a {query.ugv_mark} box. In Image 1 (UAV view), candidate objects are marked with {shuffled[0].uav_mark}, {shuffled[1].uav_mark}, and {shuffled[2].uav_mark} boxes. Which candidate in Image 1 corresponds to the {query.ugv_mark}-boxed object in Image 2?",
+      "Observe the object highlighted with a {query.ugv_mark} bounding box in the ground view (Image 2). Among the three candidates marked with {shuffled[0].uav_mark}, {shuffled[1].uav_mark}, and {shuffled[2].uav_mark} boxes in the aerial view (Image 1), identify which one is the same object.",
+      "Using both UGV (Image 2) and UAV (Image 1) perspectives, match the {query.ugv_mark}-boxed object to one of the candidates ({shuffled[0].uav_mark}, {shuffled[1].uav_mark}, {shuffled[2].uav_mark} boxes) in Image 1."
+    ],
+    "options": [
+      [
+        [
+          "The object in the {opt0.uav_mark} box",
+          "The object in the {opt1.uav_mark} box",
+          "The object in the {answer_obj.uav_mark} box"
+        ],
+        [
+          "The {opt0.uav_mark}-boxed object",
+          "The {opt1.uav_mark}-boxed object",
+          "The {answer_obj.uav_mark}-boxed object"
+        ],
+        [
+          "It corresponds to the {opt0.uav_mark} box",
+          "It corresponds to the {opt1.uav_mark} box",
+          "It corresponds to the {answer_obj.uav_mark} box"
+        ]
+      ],
+      [
+        "None of the three marked boxes match",
+        "The query object does not correspond to any of the three candidates",
+        "No match among the given candidates"
+      ]
+    ],
+    "answer": [["False", "False", "has_match"], "not has_match"]
+  },
+
+  {
+    "id": "A-Match_M2",
+    "difficulty": "easy",
+    "objects": {
+      "query": { "pool": "uav_objects" },
+      "uav_dist": { "pool": "uav_objects" },
+      "ugv_a": { "pool": "ugv_objects" },
+      "ugv_b": { "pool": "ugv_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "can_match": "query.in_both_views",
+      "show_match": "random_choice(True, False)",
+      "has_match": "can_match and show_match",
+      "answer_obj": "if_else(has_match, query, ugv_a)",
+      "shuffled_ugv": "shuffle(ugv_b, answer_obj)",
+      "shuffled_uav": "shuffle(query, uav_dist)",
+      "prod": "product([query, uav_dist], [answer_obj, ugv_b])",
+      "wrong": "sample_distractors([query, answer_obj], prod, 2)"
+    },
+    "questions": [
+      "In Image 1 (aerial view), two objects are marked with {shuffled_uav[0].uav_mark} and {shuffled_uav[1].uav_mark} boxes. In Image 2 (ground view), two candidates are marked with {shuffled_ugv[0].ugv_mark} and {shuffled_ugv[1].ugv_mark} boxes. Which pairing is correct?",
+      "Observe the {shuffled_uav[0].uav_mark} and {shuffled_uav[1].uav_mark} boxes in Image 1, and the {shuffled_ugv[0].ugv_mark} and {shuffled_ugv[1].ugv_mark} boxes in Image 2. Identify the correct cross-view match.",
+      "Two objects are highlighted in the UAV view ({shuffled_uav[0].uav_mark}, {shuffled_uav[1].uav_mark}) and UGV view ({shuffled_ugv[0].ugv_mark}, {shuffled_ugv[1].ugv_mark}). Which pair represents the same real-world object?"
+    ],
+    "options": [
+      [
+        [
+          "{query.uav_mark} - {answer_obj.ugv_mark}",
+          "{wrong[0][0].uav_mark} - {wrong[0][1].ugv_mark}",
+          "{wrong[1][0].uav_mark} - {wrong[1][1].ugv_mark}"
+        ],
+        [
+          "The {query.uav_mark} box matches the {answer_obj.ugv_mark} box",
+          "The {wrong[0][0].uav_mark} box matches the {wrong[0][1].ugv_mark} box",
+          "The {wrong[1][0].uav_mark} box matches the {wrong[1][1].ugv_mark} box"
+        ],
+        [
+          "{query.uav_mark} (Image 1) corresponds to {answer_obj.ugv_mark} (Image 2)",
+          "{wrong[0][0].uav_mark} (Image 1) corresponds to {wrong[0][1].ugv_mark} (Image 2)",
+          "{wrong[1][0].uav_mark} (Image 1) corresponds to {wrong[1][1].ugv_mark} (Image 2)"
+        ]
+      ],
+      [
+        "None of the given pairings are correct",
+        "No correct match exists among the candidates",
+        "There is no valid pairing between the marked objects"
+      ]
+    ],
+    "answer": [["has_match", "False", "False"], "not has_match"]
+  },
+
+  {
+    "id": "A-Match_M3",
+    "difficulty": "hard",
+    "objects": {
+      "q0": { "pool": "common_objects" },
+      "q1": { "pool": "common_objects" },
+      "q2": { "pool": "common_objects" },
+      "d0": { "pool": "ugv_objects" },
+      "d1": { "pool": "ugv_objects" },
+      "d2": { "pool": "ugv_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "all_match": "random_choice(True, False)",
+      "ans0": "if_else(all_match, q0, d0)",
+      "ans1": "if_else(all_match, q1, d1)",
+      "ans2": "if_else(all_match, q2, d2)",
+      "shuffled_ugv": "shuffle(ans0, ans1, ans2)",
+      "shuffled_uav": "shuffle(q0, q1, q2)",
+      "pair0": "q0.uav_mark + ' to ' + ans0.ugv_mark",
+      "pair1": "q1.uav_mark + ' to ' + ans1.ugv_mark",
+      "pair2": "q2.uav_mark + ' to ' + ans2.ugv_mark",
+      "swap01_0": "q0.uav_mark + ' to ' + ans1.ugv_mark",
+      "swap01_1": "q1.uav_mark + ' to ' + ans0.ugv_mark",
+      "swap12_1": "q1.uav_mark + ' to ' + ans2.ugv_mark",
+      "swap12_2": "q2.uav_mark + ' to ' + ans1.ugv_mark"
+    },
+    "questions": [
+      "In Image 1 (aerial view), three objects are marked with {shuffled_uav[0].uav_mark}, {shuffled_uav[1].uav_mark}, and {shuffled_uav[2].uav_mark} boxes. In Image 2 (ground view), three candidates are marked with {shuffled_ugv[0].ugv_mark}, {shuffled_ugv[1].ugv_mark}, and {shuffled_ugv[2].ugv_mark} boxes. Which set of pairings correctly describes all cross-view matches?",
+      "Observe the {shuffled_uav[0].uav_mark}, {shuffled_uav[1].uav_mark}, {shuffled_uav[2].uav_mark} boxes in Image 1, and {shuffled_ugv[0].ugv_mark}, {shuffled_ugv[1].ugv_mark}, {shuffled_ugv[2].ugv_mark} boxes in Image 2. Identify the correct matching configuration for these objects.",
+      "Three objects are marked with {shuffled_uav[0].uav_mark}, {shuffled_uav[1].uav_mark}, {shuffled_uav[2].uav_mark} boxes in the UAV view (Image 1) and three candidates are marked with {shuffled_ugv[0].ugv_mark}, {shuffled_ugv[1].ugv_mark}, {shuffled_ugv[2].ugv_mark} boxes in the UGV view (Image 2). Which option correctly describes the complete set of matching pairs between the two views?"
+    ],
+    "options": [
+      [
+        ["{pair0}, {pair1}, {pair2}", "{swap01_0}, {swap01_1}, {pair2}", "{pair0}, {swap12_1}, {swap12_2}"],
+        [
+          "({pair0}), ({pair1}), ({pair2})",
+          "({swap01_0}), ({swap01_1}), ({pair2})",
+          "({pair0}), ({swap12_1}), ({swap12_2})"
+        ],
+        ["{pair0}; {pair1}; {pair2}", "{swap01_0}; {swap01_1}; {pair2}", "{pair0}; {swap12_1}; {swap12_2}"]
+      ],
+      [
+        "None of the given pairings are correct",
+        "No complete correct pairing exists",
+        "The correct pairing is not listed"
+      ]
+    ],
+    "answer": [["all_match", "False", "False"], "not all_match"]
+  },
+
+  {
+    "id": "A-Match_M4_a",
+    "difficulty": "medium",
+    "objects": {
+      "only_obj": { "pool": "uav_only_objects" },
+      "common0": { "pool": "common_objects" },
+      "common1": { "pool": "common_objects" },
+      "common2": { "pool": "common_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "include_only": "random_choice(True, False)",
+      "obj2": "if_else(include_only, only_obj, common2)",
+      "shuffled": "shuffle(common0, common1, obj2)"
+    },
+    "questions": [
+      "In Image 1 (UAV view), three objects are marked with {shuffled[0].uav_mark}, {shuffled[1].uav_mark}, and {shuffled[2].uav_mark} boxes. Which of these objects does NOT have a corresponding match in Image 2 (UGV view)?",
+      "Observe the three objects highlighted in the aerial view: {shuffled[0].uav_mark}, {shuffled[1].uav_mark}, {shuffled[2].uav_mark}. Which one cannot be found in the ground view?",
+      "Among the {shuffled[0].uav_mark}, {shuffled[1].uav_mark}, and {shuffled[2].uav_mark} marked objects in Image 1, which one has no match in Image 2?"
+    ],
+    "options": [
+      [
+        ["The {common0.uav_mark} box", "The {common1.uav_mark} box", "The {obj2.uav_mark} box"],
+        ["{common0.uav_mark}", "{common1.uav_mark}", "{obj2.uav_mark}"]
+      ],
+      [
+        "All three objects have matches in Image 2",
+        "Every marked object can be found in both views",
+        "All objects have corresponding matches"
+      ]
+    ],
+    "answer": [["False", "False", "include_only"], "not include_only"]
+  },
+  {
+    "id": "A-Match_M4_b",
+    "difficulty": "medium",
+    "objects": {
+      "only_obj": { "pool": "ugv_only_objects" },
+      "common0": { "pool": "common_objects" },
+      "common1": { "pool": "common_objects" },
+      "common2": { "pool": "common_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "include_only": "random_choice(True, False)",
+      "obj2": "if_else(include_only, only_obj, common2)",
+      "shuffled": "shuffle(common0, common1, obj2)"
+    },
+    "questions": [
+      "In Image 2 (UGV view), three objects are marked with {shuffled[0].ugv_mark}, {shuffled[1].ugv_mark}, and {shuffled[2].ugv_mark} boxes. Which of these objects does NOT have a corresponding match in Image 1 (UAV view)?",
+      "Observe the three objects highlighted in the ground view: {shuffled[0].ugv_mark}, {shuffled[1].ugv_mark}, {shuffled[2].ugv_mark}. Which one cannot be found in the aerial view?",
+      "Among the {shuffled[0].ugv_mark}, {shuffled[1].ugv_mark}, and {shuffled[2].ugv_mark} marked objects in Image 2, which one has no match in Image 1?"
+    ],
+    "options": [
+      [
+        ["The {common0.ugv_mark} box", "The {common1.ugv_mark} box", "The {obj2.ugv_mark} box"],
+        ["{common0.ugv_mark}", "{common1.ugv_mark}", "{obj2.ugv_mark}"]
+      ],
+      [
+        "All three objects have matches in Image 1",
+        "Every marked object can be found in both views",
+        "All objects have corresponding matches"
+      ]
+    ],
+    "answer": [["False", "False", "include_only"], "not include_only"]
+  },
+
+  {
+    "id": "A-Match_M5",
+    "difficulty": "medium",
+    "objects": {
+      "q0": { "pool": "common_objects" },
+      "q1": { "pool": "common_objects" },
+      "q2": { "pool": "common_objects" },
+      "dist": { "pool": "ugv_objects" }
+    },
+    "filters": [],
+    "compute": {
+      "has_wrong": "random_choice(True, False)",
+      "ans0": "if_else(has_wrong, dist, q0)",
+      "shuffled_uav": "shuffle(q0, q1, q2)",
+      "shuffled_ugv": "shuffle(ans0, q1, q2)",
+      "pair0": "q0.uav_mark + ' - ' + ans0.ugv_mark",
+      "pair1": "q1.uav_mark + ' - ' + q1.ugv_mark",
+      "pair2": "q2.uav_mark + ' - ' + q2.ugv_mark"
+    },
+    "questions": [
+      "In Image 1 (UAV view), three objects are marked with {shuffled_uav[0].uav_mark}, {shuffled_uav[1].uav_mark}, and {shuffled_uav[2].uav_mark} boxes. In Image 2 (UGV view), three objects are marked with {shuffled_ugv[0].ugv_mark}, {shuffled_ugv[1].ugv_mark}, and {shuffled_ugv[2].ugv_mark} boxes. Which of the following pairings is INCORRECT?",
+      "Given the objects marked with {shuffled_uav[0].uav_mark}, {shuffled_uav[1].uav_mark}, {shuffled_uav[2].uav_mark} in Image 1 and {shuffled_ugv[0].ugv_mark}, {shuffled_ugv[1].ugv_mark}, {shuffled_ugv[2].ugv_mark} in Image 2, which pairing below is wrong?",
+      "Among the cross-view pairings between {shuffled_uav[0].uav_mark}, {shuffled_uav[1].uav_mark}, {shuffled_uav[2].uav_mark} (Image 1) and {shuffled_ugv[0].ugv_mark}, {shuffled_ugv[1].ugv_mark}, {shuffled_ugv[2].ugv_mark} (Image 2), identify the incorrect one."
+    ],
+    "options": [
+      [
+        ["{pair0}", "{pair1}", "{pair2}"],
+        [
+          "{q0.uav_mark} matches {ans0.ugv_mark}",
+          "{q1.uav_mark} matches {q1.ugv_mark}",
+          "{q2.uav_mark} matches {q2.ugv_mark}"
+        ]
+      ],
+      ["All pairings are correct", "None of the pairings is wrong", "Every pairing is accurate"]
+    ],
+    "answer": [["has_wrong", "False", "False"], "not has_wrong"]
+  },
+
+  {
+    "id": "A-Match_M6_a",
+    "difficulty": "medium",
+    "objects": {
+      "obj0": { "pool": "uav_objects" },
+      "obj1": { "pool": "uav_objects" },
+      "obj2": { "pool": "uav_objects" },
+      "obj3": { "pool": "uav_objects" }
+    },
+    "filters": [],
+    "compute": { "match_count": "count_where(obj0, obj1, obj2, obj3, expr='_.in_both_views')" },
+    "questions": [
+      "In Image 1 (UAV view), four objects are marked with {obj0.uav_mark}, {obj1.uav_mark}, {obj2.uav_mark}, and {obj3.uav_mark} boxes. How many of these objects can be found in Image 2 (UGV view)?",
+      "Of the four objects marked with {obj0.uav_mark}, {obj1.uav_mark}, {obj2.uav_mark}, and {obj3.uav_mark} in the aerial view (Image 1), how many have a corresponding match in the ground view (Image 2)?",
+      "Count how many of the objects marked with {obj0.uav_mark}, {obj1.uav_mark}, {obj2.uav_mark}, and {obj3.uav_mark} in Image 1 also appear in Image 2."
+    ],
+    "options": [
+      [
+        ["0", "1 or 2", "3", "4 (all)"],
+        ["None", "One or two", "Three", "All four"]
+      ]
+    ],
+    "answer": ["match_count == 0", "match_count >= 1 and match_count <= 2", "match_count == 3", "match_count == 4"]
+  },
+  {
+    "id": "A-Match_M6_b",
+    "difficulty": "medium",
+    "objects": {
+      "obj0": { "pool": "ugv_objects" },
+      "obj1": { "pool": "ugv_objects" },
+      "obj2": { "pool": "ugv_objects" },
+      "obj3": { "pool": "ugv_objects" }
+    },
+    "filters": [],
+    "compute": { "match_count": "count_where(obj0, obj1, obj2, obj3, expr='_.in_both_views')" },
+    "questions": [
+      "In Image 2 (UGV view), four objects are marked with {obj0.ugv_mark}, {obj1.ugv_mark}, {obj2.ugv_mark}, and {obj3.ugv_mark} boxes. How many of these objects can be found in Image 1 (UAV view)?",
+      "Of the four objects marked with {obj0.ugv_mark}, {obj1.ugv_mark}, {obj2.ugv_mark}, and {obj3.ugv_mark} in the ground view (Image 2), how many have a corresponding match in the aerial view (Image 1)?",
+      "Count how many of the objects marked with {obj0.ugv_mark}, {obj1.ugv_mark}, {obj2.ugv_mark}, and {obj3.ugv_mark} in Image 2 also appear in Image 1."
+    ],
+    "options": [
+      [
+        ["0", "1 or 2", "3", "4 (all)"],
+        ["None", "One or two", "Three", "All four"]
+      ]
+    ],
+    "answer": ["match_count == 0", "match_count >= 1 and match_count <= 2", "match_count == 3", "match_count == 4"]
+  }
+]

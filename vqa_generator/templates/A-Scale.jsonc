@@ -1,0 +1,333 @@
+[
+
+  {
+    "id": "A-Scale_S1",
+    "difficulty": "easy",
+    "objects": { "obj0": { "pool": "uav_objects" }, "obj1": { "pool": "ugv_objects" } },
+    "filters": ["similar_volume", "fully_visible"],
+    "compute": { "result": "compare_attr(obj0, obj1, attr='visual_volume', method='ratio', thresholds=[0.7, 1.42])" },
+    "questions": [
+      "Observing the object marked with a {obj0.uav_mark} box and the one marked with a {obj1.ugv_mark} box from both the aerial (UAV) and ground (UGV) perspectives, which one is noticeably larger in terms of overall occupancy (including the space enclosed by its structure)?",
+      "By combining the UAV's top-down view and UGV's front view, determine which object has a significantly greater physical volume (considering its structural enclosure): the one marked with a {obj0.uav_mark} box or the one marked with a {obj1.ugv_mark} box?",
+      "Integrating both viewpoints, which object has a clearly greater real-world size (based on its spatial envelope): the one in the {obj0.uav_mark} box or the one in the {obj1.ugv_mark} box?"
+    ],
+    "options": [
+      [
+        ["The object in the {obj0.uav_mark} box", "The object in the {obj1.ugv_mark} box"],
+        ["The {obj0.uav_mark}-marked object is larger", "The {obj1.ugv_mark}-marked object is larger"],
+        ["The one in {obj0.uav_mark} box is bigger", "The one in {obj1.ugv_mark} box is bigger"]
+      ],
+      ["They are approximately the same size", "Both have similar sizes", "Their sizes are comparable"],
+      ["Cannot be determined", "Insufficient information", "Unable to judge"]
+    ],
+    "answer": ["result == 'greater'", "result == 'less'", "result == 'equal'", "result == 'unknown'"]
+  },
+
+  {
+    "id": "A-Scale_S2",
+    "difficulty": "medium",
+    "objects": {
+      "obj0": { "pool": "all_objects" },
+      "obj1": { "pool": "uav_objects" },
+      "obj2": { "pool": "ugv_objects" }
+    },
+    "filters": ["similar_volume", "distinct_volume", "fully_visible"],
+    "compute": {
+      "_": "[obj0.either_mark, obj1.uav_mark, obj2.ugv_mark]",
+      "order": "rank_objects([obj0, obj1, obj2], attr='visual_volume')",
+      "perms": "permutations([obj0, obj1, obj2])",
+      "alts": "sample_distractors(order, perms, 3)"
+    },
+    "questions": [
+      "Using both UAV and UGV views, rank the objects marked with {obj0.mark}, {obj1.mark}, and {obj2.mark} boxes by their overall physical volume (considering the space each structure occupies) from largest to smallest.",
+      "Combining aerial and ground perspectives, what is the ordering of the three marked objects ({obj0.mark}, {obj1.mark}, {obj2.mark}) by their spatial envelope from largest to smallest?",
+      "Determine the size ranking of the objects in {obj0.mark}, {obj1.mark}, and {obj2.mark} boxes by fusing both viewpoints and considering their structural occupancy, in descending order."
+    ],
+    "options": [
+      [
+        [
+          "{order[0].mark} > {order[1].mark} > {order[2].mark}",
+          "{alts[0][0].mark} > {alts[0][1].mark} > {alts[0][2].mark}",
+          "{alts[1][0].mark} > {alts[1][1].mark} > {alts[1][2].mark}",
+          "{alts[2][0].mark} > {alts[2][1].mark} > {alts[2][2].mark}"
+        ],
+        [
+          "{order[0].mark}, {order[1].mark}, {order[2].mark}",
+          "{alts[0][0].mark}, {alts[0][1].mark}, {alts[0][2].mark}",
+          "{alts[1][0].mark}, {alts[1][1].mark}, {alts[1][2].mark}",
+          "{alts[2][0].mark}, {alts[2][1].mark}, {alts[2][2].mark}"
+        ],
+        [
+          "1. {order[0].mark}, 2. {order[1].mark}, 3. {order[2].mark}",
+          "1. {alts[0][0].mark}, 2. {alts[0][1].mark}, 3. {alts[0][2].mark}",
+          "1. {alts[1][0].mark}, 2. {alts[1][1].mark}, 3. {alts[1][2].mark}",
+          "1. {alts[2][0].mark}, 2. {alts[2][1].mark}, 3. {alts[2][2].mark}"
+        ]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  },
+
+  {
+    "id": "A-Scale_S3",
+    "difficulty": "medium",
+    "objects": {
+      "obj0": { "pool": "uav_objects" },
+      "obj1": { "pool": "uav_objects" },
+      "obj2": { "pool": "ugv_objects" },
+      "obj3": { "pool": "ugv_objects" }
+    },
+    "filters": ["similar_volume", "distinct_volume", "fully_visible"],
+    "compute": {
+      "order": "rank_objects([obj0, obj1, obj2, obj3], attr='visual_volume')",
+      "mode": "random_choice('largest', 'smallest')",
+      "target": "if_else(mode=='largest', order[0], order[-1])"
+    },
+    "questions": [
+      "Among the marked objects ({obj0.uav_mark}, {obj1.uav_mark}, {obj2.ugv_mark}, {obj3.ugv_mark}), which one has the {mode} overall physical volume based on the space enclosed by its structure?",
+      "Combining UAV and UGV observations, identify the physically {mode} object (considering its spatial occupancy) among the {obj0.uav_mark}, {obj1.uav_mark}, {obj2.ugv_mark}, and {obj3.ugv_mark} marked ones.",
+      "Which of the four marked objects ({obj0.uav_mark}, {obj1.uav_mark}, {obj2.ugv_mark}, {obj3.ugv_mark}) is the {mode} in terms of real-world dimensions and structural envelope, considering both viewpoints?"
+    ],
+    "options": [
+      [
+        [
+          "The object in the {obj0.uav_mark} box",
+          "The object in the {obj1.uav_mark} box",
+          "The object in the {obj2.ugv_mark} box",
+          "The object in the {obj3.ugv_mark} box"
+        ],
+        [
+          "The {obj0.uav_mark} marked object",
+          "The {obj1.uav_mark} marked object",
+          "The {obj2.ugv_mark} marked object",
+          "The {obj3.ugv_mark} marked object"
+        ],
+        [
+          "Object marked with {obj0.uav_mark} color",
+          "Object marked with {obj1.uav_mark} color",
+          "Object marked with {obj2.ugv_mark} color",
+          "Object marked with {obj3.ugv_mark} color"
+        ]
+      ]
+    ],
+    "answer": ["target==obj0", "target==obj1", "target==obj2", "target==obj3"]
+  },
+
+  {
+    "id": "A-Scale_D1",
+    "difficulty": "easy",
+    "objects": {
+      "ref": { "pool": "all_objects_no_agent" },
+      "obj0": { "pool": "uav_objects" },
+      "obj1": { "pool": "ugv_objects" }
+    },
+    "filters": ["fully_visible", "similar_distance"],
+    "compute": {
+      "metric": "random_choice('3d', 'horizontal')",
+      "metric_name": "if_else(metric=='horizontal', 'ground-plane', 'straight-line')",
+      "result": "compare_attr(obj0, obj1, attr='distance', method='ratio', thresholds=[0.83, 1.2], ref=ref, metric=metric)",
+      "mode_phrase": "if_else(result=='less', 'closer to', 'further from')"
+    },
+    "questions": [
+      "Combining aerial and ground perspectives, considering the {metric_name} distance between the centers of the objects, which one is {mode_phrase} the center of the {ref.either_mark}-boxed reference: the object in the {obj0.uav_mark} box or the {obj1.ugv_mark} box?",
+      "Using both UAV and UGV views, measuring from center to center, which object (in {obj0.uav_mark} box vs {obj1.ugv_mark} box) is {mode_phrase} the center of the {ref.either_mark}-boxed reference in terms of {metric_name} distance?",
+      "From both viewpoints, determine which object's center is {mode_phrase} the center of the {ref.either_mark}-boxed reference, considering the {metric_name} distance: the one in the {obj0.uav_mark} box or the {obj1.ugv_mark} box?"
+    ],
+    "options": [
+      [
+        ["The object in the {obj0.uav_mark} box is closer", "The object in the {obj1.ugv_mark} box is closer"],
+        ["The {obj0.uav_mark}-boxed object is nearer", "The {obj1.ugv_mark}-boxed object is nearer"],
+        [
+          "The object marked with a {obj0.uav_mark} box is closer",
+          "The object marked with a {obj1.ugv_mark} box is closer"
+        ]
+      ],
+      ["They are approximately the same distance away", "Both are equidistant to the target"],
+      ["Cannot be determined", "Insufficient information"]
+    ],
+
+    "answer": ["result=='less'", "result=='greater'", "result=='equal'", "result=='unknown'"]
+  },
+
+  {
+    "id": "A-Scale_D2",
+    "difficulty": "medium",
+    "objects": {
+      "ref": { "pool": "all_objects_no_agent" },
+      "obj0": { "pool": "all_objects" },
+      "obj1": { "pool": "uav_objects" },
+      "obj2": { "pool": "ugv_objects" }
+    },
+    "filters": ["fully_visible", "similar_distance", "distinct_distance"],
+    "compute": {
+      "_": "[ref.either_mark, obj0.either_mark, obj1.uav_mark, obj2.ugv_mark]",
+      "metric": "random_choice('3d', 'horizontal')",
+      "metric_name": "if_else(metric=='horizontal', 'ground-plane', 'straight-line')",
+      "order": "rank_objects([obj0, obj1, obj2], attr='distance', ref=ref, metric=metric)",
+      "perms": "permutations([obj0, obj1, obj2])",
+      "alts": "sample_distractors(order, perms, 3)"
+    },
+    "questions": [
+      "Combining aerial and ground perspectives, rank the objects in {obj0.mark}, {obj1.mark}, and {obj2.mark} boxes by the {metric_name} distance between their centers and the center of the {ref.mark}-boxed object, from nearest to farthest.",
+      "Using both UAV and UGV views, order the three marked objects ({obj0.mark}, {obj1.mark}, {obj2.mark}) by their center-to-center {metric_name} proximity to the {ref.mark} box, from nearest to farthest.",
+      "From both viewpoints, sort the {obj0.mark}, {obj1.mark}, and {obj2.mark}-boxed objects based on the {metric_name} distance from their centers to the center of the reference object in the {ref.mark} box, from nearest to farthest."
+    ],
+    "options": [
+      [
+        [
+          "{order[0].mark} < {order[1].mark} < {order[2].mark}",
+          "{alts[0][0].mark} < {alts[0][1].mark} < {alts[0][2].mark}",
+          "{alts[1][0].mark} < {alts[1][1].mark} < {alts[1][2].mark}",
+          "{alts[2][0].mark} < {alts[2][1].mark} < {alts[2][2].mark}"
+        ],
+        [
+          "1. {order[0].mark}, 2. {order[1].mark}, 3. {order[2].mark}",
+          "1. {alts[0][0].mark}, 2. {alts[0][1].mark}, 3. {alts[0][2].mark}",
+          "1. {alts[1][0].mark}, 2. {alts[1][1].mark}, 3. {alts[1][2].mark}",
+          "1. {alts[2][0].mark}, 2. {alts[2][1].mark}, 3. {alts[2][2].mark}"
+        ]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  },
+
+  {
+    "id": "A-Scale_D3",
+    "difficulty": "medium",
+    "objects": {
+      "ref": { "pool": "all_objects_no_agent" },
+      "obj0": { "pool": "uav_objects" },
+      "obj1": { "pool": "uav_objects" },
+      "obj2": { "pool": "ugv_objects" },
+      "obj3": { "pool": "ugv_objects" }
+    },
+    "filters": ["fully_visible", "similar_distance", "distinct_distance"],
+    "compute": {
+      "metric": "random_choice('3d', 'horizontal')",
+      "metric_name": "if_else(metric=='horizontal', 'ground-plane', 'straight-line')",
+      "order": "rank_objects([obj0, obj1, obj2, obj3], attr='distance', ref=ref, metric=metric)",
+      "mode": "random_choice('nearest', 'farthest')",
+      "mode_phrase": "if_else(mode=='nearest', 'closest to', 'farthest from')",
+      "target": "if_else(mode=='nearest', order[0], order[-1])"
+    },
+    "questions": [
+      "Combining aerial and ground perspectives, which of the four objects ({obj0.uav_mark}, {obj1.uav_mark}, {obj2.ugv_mark}, {obj3.ugv_mark} boxes) is {mode_phrase} the reference object in the {ref.either_mark} box, measuring the {metric_name} distance between their centers?",
+      "Using both UAV and UGV views, identify which object's center is {mode_phrase} the center of the {ref.either_mark}-boxed reference, considering {metric_name} distance.",
+      "From both viewpoints, determine which of the four marked objects is physically {mode_phrase} the {ref.either_mark} box based on the center-to-center {metric_name} distance."
+    ],
+    "options": [
+      [
+        [
+          "The object in the {obj0.uav_mark} box",
+          "The object in the {obj1.uav_mark} box",
+          "The object in the {obj2.ugv_mark} box",
+          "The object in the {obj3.ugv_mark} box"
+        ],
+        [
+          "The {obj0.uav_mark}-boxed object",
+          "The {obj1.uav_mark}-boxed object",
+          "The {obj2.ugv_mark}-boxed object",
+          "The {obj3.ugv_mark}-boxed object"
+        ]
+      ]
+    ],
+    "answer": ["target==obj0", "target==obj1", "target==obj2", "target==obj3"]
+  },
+
+  {
+    "id": "A-Scale_O1",
+    "difficulty": "easy",
+    "objects": { "obj0": { "pool": "uav_objects_no_agent" }, "obj1": { "pool": "ugv_objects_no_agent" } },
+    "filters": [],
+    "compute": {
+      "result": "compare_attr(obj0, obj1, attr='relative_y', method='diff', thresholds=[-0.5, 0.5], labels=['left', 'inline', 'right'], ref=ugv)"
+    },
+    "questions": [
+      "From the ground vehicle's perspective, is the center of the object in the {obj0.uav_mark} box to the left or right of the center of the object in the {obj1.ugv_mark} box?",
+      "Considering the UGV's viewpoint, determine the lateral relationship between the object centers: is the {obj0.uav_mark}-boxed object's center on the left side or right side of the {obj1.ugv_mark}-boxed object's center?",
+      "Relative to the ground vehicle's orientation, on which side of the {obj1.ugv_mark}-boxed object's center is the center of the {obj0.uav_mark} box object located?"
+    ],
+    "options": [
+      [
+        [
+          "The {obj0.uav_mark} box is to the left of the {obj1.ugv_mark} box",
+          "The {obj0.uav_mark} box is to the right of the {obj1.ugv_mark} box"
+        ],
+        ["{obj0.uav_mark}-boxed object is on the left side", "{obj0.uav_mark}-boxed object is on the right side"]
+      ],
+      ["They are approximately aligned (neither left nor right)", "Both objects are inline"],
+      ["Cannot be determined", "Insufficient information"]
+    ],
+
+    "answer": ["result=='left'", "result=='right'", "result=='inline'", "result=='unknown'"]
+  },
+
+  {
+    "id": "A-Scale_O2",
+    "difficulty": "easy",
+    "objects": { "obj0": { "pool": "uav_objects_no_agent" }, "obj1": { "pool": "ugv_objects_no_agent" } },
+    "compute": {
+      "result": "compare_attr(obj0, obj1, attr='relative_x', method='diff', thresholds=[-1.0, 1.0], labels=['back', 'inline', 'front'], ref=ugv)"
+    },
+    "questions": [
+      "Considering the ground vehicle's driving direction, which object's center is positioned further forward along the path: the one in the {obj0.uav_mark} box or the {obj1.ugv_mark} box?",
+      "Relative to the UGV's forward movement, is the {obj0.uav_mark}-boxed object's center further ahead or further back along the driving axis than the {obj1.ugv_mark}-boxed object's center?",
+      "Along the ground vehicle's driving path, which object's center is further forward: the one in the {obj0.uav_mark} box or the one in the {obj1.ugv_mark} box?"
+    ],
+    "options": [
+      [
+        [
+          "The {obj0.uav_mark} box is ahead of the {obj1.ugv_mark} box (in driving direction)",
+          "The {obj0.uav_mark} box is behind the {obj1.ugv_mark} box (in driving direction)"
+        ],
+        ["{obj0.uav_mark}-boxed object is further ahead", "{obj0.uav_mark}-boxed object is further back"]
+      ],
+      [
+        "They are approximately at the same longitudinal position",
+        "Both objects are at similar positions along the driving axis"
+      ],
+      ["Cannot be determined", "Insufficient information"]
+    ],
+
+    "answer": ["result=='front'", "result=='back'", "result=='inline'", "result=='unknown'"]
+  },
+
+  {
+    "id": "A-Scale_O3",
+    "difficulty": "hard",
+    "objects": {
+      "obj0": { "pool": "all_objects_no_agent" },
+      "obj1": { "pool": "uav_objects_no_agent" },
+      "obj2": { "pool": "ugv_objects_no_agent" }
+    },
+    "filters": [],
+    "compute": {
+      "_": "[obj0.either_mark, obj1.uav_mark, obj2.ugv_mark]",
+      "order": "rank_objects([obj0, obj1, obj2], attr='relative_x', ref=ugv, threshold=2.0)",
+      "perms": "permutations([obj0, obj1, obj2])",
+      "alts": "sample_distractors(order, perms, 3)"
+    },
+    "questions": [
+      "From the ground vehicle's perspective, arrange the centers of the objects in {obj0.mark}, {obj1.mark}, and {obj2.mark} boxes in order along the driving direction, from rear to front.",
+      "Considering the UGV's forward path, what is the sequence of the centers of the three marked objects ({obj0.mark}, {obj1.mark}, {obj2.mark}) from rear to front?",
+      "Relative to the ground vehicle's driving axis, order the centers of the {obj0.mark}, {obj1.mark}, and {obj2.mark}-boxed objects by their position, from back to front."
+    ],
+    "options": [
+      [
+        [
+          "{order[0].mark}, {order[1].mark}, {order[2].mark}",
+          "{alts[0][0].mark}, {alts[0][1].mark}, {alts[0][2].mark}",
+          "{alts[1][0].mark}, {alts[1][1].mark}, {alts[1][2].mark}",
+          "{alts[2][0].mark}, {alts[2][1].mark}, {alts[2][2].mark}"
+        ],
+        [
+          "1. {order[0].mark}, 2. {order[1].mark}, 3. {order[2].mark}",
+          "1. {alts[0][0].mark}, 2. {alts[0][1].mark}, 3. {alts[0][2].mark}",
+          "1. {alts[1][0].mark}, 2. {alts[1][1].mark}, 3. {alts[1][2].mark}",
+          "1. {alts[2][0].mark}, 2. {alts[2][1].mark}, 3. {alts[2][2].mark}"
+        ]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  }
+]

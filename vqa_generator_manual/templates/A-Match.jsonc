@@ -1,0 +1,44 @@
+[
+  {
+
+    "id": "A-Match_S1",
+    "difficulty": "easy",
+    "objects": { "obj0": { "label": "B" }, "obj1": { "label": "C" } },
+    "compute": { "res": "choices['view_closer']" },
+    "questions": [
+      "Standing at object A's position and facing the UGV, compare the physical distances of {obj0.ugv_mark} and {obj1.ugv_mark} to your current standpoint. Which one is closer?",
+      "From the perspective of someone standing at A and facing the UGV, between the objects marked with {obj0.ugv_mark} and {obj1.ugv_mark} boxes, identify which one is at a shorter spatial distance.",
+      "Imagine standing at object A's location and looking toward the UGV. Of the two objects {obj0.ugv_mark} and {obj1.ugv_mark}, which one is nearer to you?"
+    ],
+    "options": [
+      [
+        ["Object {obj0.ugv_mark} (B) is closer", "Object {obj1.ugv_mark} (C) is closer"],
+        ["The {obj0.ugv_mark}-boxed object B is nearer", "The {obj1.ugv_mark}-boxed object C is nearer"],
+        ["B ({obj0.ugv_mark}) has shorter distance", "C ({obj1.ugv_mark}) has shorter distance"]
+      ],
+      ["They are at approximately the same distance", "Both objects are equidistant", "Their distances appear roughly equal"],
+      ["The distance cannot be accurately compared", "Cannot be determined", "Insufficient visual information"]
+    ],
+    "answer": [ "res == 'b_is_closer'", "res == 'c_is_closer'", "res == 'approximately_equal'", "res == 'cannot_determine'" ]
+  },
+  {
+
+    "id": "A-Match_S2",
+    "difficulty": "easy",
+    "objects": { "obj0": { "label": "B" } },
+    "compute": { "res": "choices['view_b_dir']" },
+    "questions": [
+      "Imagine standing at object A's position and facing toward the UGV. In which direction is the object {obj0.ugv_mark} located relative to your line of sight?",
+      "From the viewpoint of someone standing at A and looking toward the UGV, in which general direction is {obj0.ugv_mark} located (e.g., straight ahead, behind, or to either side)?",
+      "Standing at A and facing the UGV, where is the {obj0.ugv_mark}-boxed object relative to your forward direction?"
+    ],
+    "options": [
+      [
+        ["Straight ahead", "Directly behind", "To the left", "To the right"],
+        ["In front of you", "Behind you", "On your left side", "On your right side"],
+        ["Forward direction", "Rear direction", "Left side", "Right side"]
+      ]
+    ],
+    "answer": [ "res == 'straight_ahead'", "res == 'directly_behind'", "res == 'to_the_left'", "res == 'to_the_right'" ]
+  }
+]

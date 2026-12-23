@@ -1,0 +1,172 @@
+[
+
+  {
+    "id": "R-CF_TD",
+    "difficulty": "medium",
+    "objects": { "obj0": { "pool": "all_objects" } },
+    "filters": [],
+    "compute": {
+      "forward_m": "random_choice(10, 20, -10)",
+      "ugv_new": "create_observer(ugv, offset={'forward': forward_m}, same_as=ugv)",
+      "move_dir": "if_else(forward_m < 0, 'backward', 'forward')",
+      "move_step": "if_else(forward_m < 0, -forward_m, forward_m)",
+      "metric": "random_choice('3d', 'horizontal')",
+      "metric_name": "if_else(metric=='horizontal', 'horizontal', '3D')",
+      "dist_uav": "get_distance(obj0, uav, metric)",
+      "dist_ugv": "get_distance(obj0, ugv_new, metric)",
+      "diff": "dist_uav - dist_ugv",
+      "result": "classify_value(diff, [-5, 5], ['closer_to_uav', 'equidistant', 'closer_to_ugv'])"
+    },
+    "questions": [
+      "Assume the UGV would move {move_step} meters {move_dir} along its current heading. Using {metric_name} distance, after this move would the highlighted object ({obj0.either_mark} box) be closer to the UAV or to the UGV?",
+      "Assume the UGV would move {move_step} meters {move_dir} along its current heading. Based on both views, after this move which agent would be nearer to the highlighted object ({obj0.either_mark} box) in {metric_name} distance?",
+      "Assume the UGV would move {move_step} meters {move_dir} along its current heading. After this move, which is closer to the highlighted object ({obj0.either_mark} box): the drone (UAV) or the ground vehicle (UGV), in {metric_name} distance?"
+    ],
+    "options": [
+      [
+        [
+          "Closer to the UAV (drone)",
+          "Closer to the UGV (ground vehicle)",
+          "Approximately the same distance to both",
+          "Cannot be determined from the images"
+        ],
+        [
+          "The object is nearer to the UAV",
+          "The object is nearer to the UGV",
+          "The object is about the same distance from both",
+          "Insufficient visual information"
+        ],
+        [
+          "Nearer to the drone",
+          "Nearer to the ground vehicle",
+          "About the same distance to both",
+          "Unable to determine from the images"
+        ]
+      ]
+    ],
+    "answer": ["result=='closer_to_uav'", "result=='closer_to_ugv'", "result=='equidistant'", "False"]
+  },
+
+  {
+    "id": "R-CF_AH",
+    "difficulty": "medium",
+    "objects": {},
+    "filters": [],
+    "compute": {
+      "up_m": "random_choice(10, 20, -10)",
+      "uav_new": "create_observer(uav, offset={'up': up_m}, same_as=uav)",
+      "move_dir": "if_else(up_m < 0, 'down', 'up')",
+      "move_step": "if_else(up_m < 0, -up_m, up_m)",
+      "height": "get_distance(uav_new, ugv, 'vertical')",
+      "result": "classify_value(height, [15, 30, 50], ['low', 'medium', 'high', 'very_high'])"
+    },
+    "questions": [
+      "Assume the UAV would move {move_step} meters {move_dir} vertically. After this change, what is the vertical distance (height difference) between the UAV and the UGV?",
+      "Assume the UAV would move {move_step} meters {move_dir} vertically. Using both views, estimate the vertical separation (height difference) between the UAV and the UGV.",
+      "Assume the UAV would move {move_step} meters {move_dir} vertically. After this change, which altitude level best describes the vertical separation between the UAV and the UGV?"
+    ],
+    "options": [
+      [
+        [
+          "Low altitude (less than 15 meters)",
+          "Medium altitude (15-30 meters)",
+          "High altitude (30-50 meters)",
+          "Very high altitude (more than 50 meters)"
+        ],
+        ["Low - under 15m", "Medium - 15m to 30m", "High - 30m to 50m", "Very high - over 50m"]
+      ]
+    ],
+    "answer": ["result=='low'", "result=='medium'", "result=='high'", "result=='very_high'"]
+  },
+
+  {
+    "id": "R-CF_TO",
+    "difficulty": "hard",
+    "objects": { "obj0": { "pool": "uav_objects" } },
+    "filters": [],
+    "compute": {
+      "yaw_deg": "random_choice(-135, -45, 45, 135)",
+      "turn_dir": "if_else(yaw_deg > 0, 'right', 'left')",
+      "turn_step": "if_else(yaw_deg < 0, -yaw_deg, yaw_deg)",
+      "ugv_new": "create_observer(ugv, same_as=ugv, yaw_delta_deg=yaw_deg)",
+      "result": "get_bearing_label(obj0, ugv_new, x_thresh=5, y_thresh=5)",
+      "all_bearings": "['directly overhead', 'directly in front', 'directly behind', 'directly to the left', 'directly to the right', 'in front and to the left', 'in front and to the right', 'behind and to the left', 'behind and to the right']",
+      "wrong": "sample_distractors(result, all_bearings, 3)"
+    },
+    "questions": [
+      "Assume the UGV would rotate in place by {turn_step} degrees to the {turn_dir} from its current forward heading. After this rotation, from the UGV's perspective, where is the object highlighted by the {obj0.uav_mark} box in the UAV view located?",
+      "Assume the UGV would rotate in place by {turn_step} degrees to the {turn_dir} relative to its original heading. Relative to the UGV's new forward direction, where would the object marked with {obj0.uav_mark} be?",
+      "Assume the UGV would rotate in place by {turn_step} degrees to the {turn_dir}. After turning from its current path, which direction would you look (relative to the UGV's new heading) to find the object highlighted by the {obj0.uav_mark} box?"
+    ],
+    "options": [
+      [
+        ["Positioned {result}", "Positioned {wrong[0]}", "Positioned {wrong[1]}", "Positioned {wrong[2]}"],
+        ["The object is {result}", "The object is {wrong[0]}", "The object is {wrong[1]}", "The object is {wrong[2]}"],
+        ["Located {result} of the UGV", "Located {wrong[0]} of the UGV", "Located {wrong[1]} of the UGV", "Located {wrong[2]} of the UGV"]
+      ]
+    ],
+    "answer": [["True", "False", "False", "False"]]
+  },
+
+  {
+    "id": "R-CF_RO",
+    "difficulty": "hard",
+    "objects": { "obj0": { "pool": "uav_objects_no_agent" }, "obj1": { "pool": "ugv_objects_no_agent" } },
+    "filters": [],
+    "compute": {
+      "yaw_deg": "random_choice(-135, -45, 45, 135)",
+      "turn_dir": "if_else(yaw_deg > 0, 'right', 'left')",
+      "turn_step": "if_else(yaw_deg < 0, -yaw_deg, yaw_deg)",
+      "ugv_new": "create_observer(ugv, same_as=ugv, yaw_delta_deg=yaw_deg)",
+      "result": "compare_attr(obj0, obj1, attr='relative_y', method='diff', thresholds=[-1.0, 1.0], labels=['left', 'inline', 'right'], ref=ugv_new)"
+    },
+    "questions": [
+      "Assume the UGV would rotate in place by {turn_step} degrees to the {turn_dir} from its current forward heading. After this rotation, from the UGV's perspective, is the object highlighted by the {obj0.uav_mark} box (UAV view) to the left, right, or laterally aligned with the object highlighted by the {obj1.ugv_mark} box (UGV view)?",
+      "Assume the UGV would rotate in place by {turn_step} degrees to the {turn_dir} relative to its original path. Relative to the UGV's new orientation, is the {obj0.uav_mark}-marked object on the left side, right side, or laterally aligned with the {obj1.ugv_mark}-marked object?",
+      "Assume the UGV would rotate in place by {turn_step} degrees to the {turn_dir}. After turning from its initial heading, is the {obj0.uav_mark}-marked object left of, right of, or laterally inline with the {obj1.ugv_mark}-marked object (from the UGV's perspective)?"
+    ],
+    "options": [
+      [
+        [
+          "The {obj0.uav_mark} box object is to the left of the {obj1.ugv_mark} box object",
+          "The {obj0.uav_mark} box object is to the right of the {obj1.ugv_mark} box object"
+        ],
+        ["{obj0.uav_mark}-boxed object is on the left", "{obj0.uav_mark}-boxed object is on the right"]
+      ],
+      ["They are approximately aligned (neither left nor right)", "Both objects are laterally inline"],
+      ["Cannot be determined from the images", "Insufficient visual information"]
+    ],
+
+    "answer": ["result=='left'", "result=='right'", "result=='inline'", "result=='unknown'"]
+  },
+
+  {
+    "id": "R-CF_VC",
+    "difficulty": "hard",
+    "objects": {
+      "obj0": { "pool": "uav_objects_no_agent" },
+      "obj1": { "pool": "uav_objects_no_agent" },
+      "obj2": { "pool": "uav_objects_no_agent" }
+    },
+    "filters": [],
+    "compute": {
+      "forward_m": "random_choice(10, 20, -10)",
+      "move_dir": "if_else(forward_m < 0, 'backward', 'forward')",
+      "move_step": "if_else(forward_m < 0, -forward_m, forward_m)",
+      "ugv_new": "create_observer(ugv, offset={'forward': forward_m}, same_as=ugv)",
+      "count": "count_in_frustum(obj0, obj1, obj2, observer=ugv_new, camera='ugv')"
+    },
+    "questions": [
+      "In Image 1 (UAV view), three objects are marked with {obj0.uav_mark}, {obj1.uav_mark}, and {obj2.uav_mark} boxes. Assume the UGV would move {move_step} meters {move_dir} along its current heading. After this move, how many of these marked objects would fall geometrically within the UGV camera's field of view (assuming no occlusion)?",
+      "Three objects are marked in the UAV view with {obj0.uav_mark}, {obj1.uav_mark}, and {obj2.uav_mark} boxes. Suppose the UGV moves {move_step} meters {move_dir}. After that, assuming an unblocked line of sight, how many of these objects would be geometrically visible in the UGV view?",
+      "In the UAV view, the objects highlighted by {obj0.uav_mark}, {obj1.uav_mark}, and {obj2.uav_mark} are given. If the UGV were to move {move_step} meters {move_dir}, how many of them would fall within the UGV camera's theoretical frustum (ignoring physical obstacles)?"
+    ],
+    "options": [
+      [
+        ["0", "1", "2", "3"],
+        ["None", "One", "Two", "Three"]
+      ]
+    ],
+    "answer": ["count == 0", "count == 1", "count == 2", "count == 3"]
+  }
+]

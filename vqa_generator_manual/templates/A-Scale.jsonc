@@ -1,0 +1,46 @@
+[
+  {
+
+    "id": "A-Scale_S1",
+    "difficulty": "easy",
+    "objects": { "obj0": { "label": "A" }, "obj1": { "label": "B" } },
+    "compute": { "res": "choices['size_ab']" },
+    "questions": [
+      "Observing the object marked with a {obj0.uav_mark} box and the one marked with a {obj1.ugv_mark} box from both the aerial (UAV) and ground (UGV) perspectives, which one is noticeably larger in terms of overall occupancy (including the space enclosed by its structure)?",
+      "Which object has a significantly greater physical volume: the one marked with a {obj0.uav_mark} box in Image 1 or the one marked with a {obj1.ugv_mark} box in Image 2?",
+      "By combining the UAV's top-down view and UGV's front view, which object appears to have greater real-world dimensions: the one in the {obj0.uav_mark} box or the one in the {obj1.ugv_mark} box?"
+    ],
+    "options": [
+      [
+        ["The object in the {obj0.uav_mark} box", "The object in the {obj1.ugv_mark} box"],
+        ["The {obj0.uav_mark}-marked object is larger", "The {obj1.ugv_mark}-marked object is larger"],
+        ["The one in the {obj0.uav_mark} box is bigger", "The one in the {obj1.ugv_mark} box is bigger"]
+      ],
+      ["They are approximately the same size", "Both have similar sizes", "Their sizes are comparable"],
+      ["Cannot be determined", "Insufficient information", "Unable to judge from these views"]
+    ],
+    "answer": [ "res == 'a_is_larger'", "res == 'b_is_larger'", "res == 'approximately_equal'", "res == 'cannot_determine'" ]
+  },
+  {
+
+    "id": "A-Scale_S2",
+    "difficulty": "easy",
+    "objects": { "obj0": { "label": "A" }, "obj1": { "label": "B" }, "obj2": { "label": "C" } },
+    "compute": { "res": "choices['dist_to_c']" },
+    "questions": [
+      "Comparing the distances to target object {obj2.either_mark} from both perspectives, which of the two objects—{obj0.uav_mark} in Image 1 or {obj1.ugv_mark} in Image 2—is physically closer to it?",
+      "Identify which object is nearer to the target {obj2.either_mark}: the {obj0.uav_mark}-boxed object in the UAV view or the {obj1.ugv_mark}-boxed object in the UGV view?",
+      "From both aerial and ground perspectives, which object is at a shorter physical distance from the {obj2.either_mark}-marked target: the one in {obj0.uav_mark} box or the one in {obj1.ugv_mark} box?"
+    ],
+    "options": [
+      [
+        ["The object in the {obj0.uav_mark} box", "The object in the {obj1.ugv_mark} box"],
+        ["The {obj0.uav_mark}-boxed object is closer", "The {obj1.ugv_mark}-boxed object is closer"],
+        ["The one marked {obj0.uav_mark} is nearer", "The one marked {obj1.ugv_mark} is nearer"]
+      ],
+      ["Both are at approximately the same distance", "Both objects are equidistant from the reference", "Their distances are roughly equal"],
+      ["The relative distance cannot be accurately determined", "Cannot be determined", "Insufficient information"]
+    ],
+    "answer": [ "res == 'a_is_closer'", "res == 'b_is_closer'", "res == 'approximately_equal'", "res == 'cannot_determine'" ]
+  }
+]

@@ -1,0 +1,115 @@
+0. -0.000007, 0.000382, -58.666695; Rotation: 0.000000, 0.003560, 0.000000; Go straight along the road and stop in the courtyard of the second house on the left.
+1. -47.081367, -646.597351, -58.636780; Rotation: 0.010607, 0.003510, 88.116957; Go straight along the road and stop in front of the two red sedans at the entrance of the first house on the right.
+2. 71.474625, 541.794037, -58.633572; Rotation: 0.000663, 0.004144, 90.000008; Go straight along the road and stop in the courtyard of the second house on the right.
+3. -1723.435547, 4852.984375, -163.168655; Rotation: -4.959496, 0.086677, -3.409180; Start from the courtyard and stop in the courtyard of the first house on the right.
+4. -25.625675, 9053.509766, -58.634251; Rotation: -0.005649, 0.003671, 90.000008; Go to the T-junction, turn right, then go 10 meters.
+5. -691.998047, 12698.735352, -58.637611; Rotation: 0.003989, 0.004305, -179.999898; Go straight along the road to the end, turn right, then go 10 meters.
+6. -12749.178711, 12251.556641, -61.141384; Rotation: 0.028844, 0.003500, -89.995278; Go straight and stop beside the red sedan in front of the third house on the left.
+7. -12794.735352, 2128.383789, -58.636887; Rotation: -0.000731, 0.004972, -89.999989; Go straight to the first intersection, turn right, then go to the house with red floor tiles on the right, turn right and enter.
+8. -8906.778320, -203.309250, -58.630043; Rotation: -0.000458, 0.003533, 0.000019; Go straight to the crossroads, turn right, then go 10 m.
+9. -2727.419189, -16.048723, -58.637070; Rotation: 0.004289, 0.002898, 0.000140; Go straight and stop at the center of the crossroads.
+10. -129.161362, -15.751412, -58.634853; Rotation: 0.000526, 0.003501, -0.000000; Go straight along the road and stop beside the first gray sedan on the left.
+11. 53.322090, -96.209755, -58.638264; Rotation: 0.008490, 0.001734, 0.000657; Go straight along the road and stop beside the first red sedan on the right.
+12. 5433.772461, -95.185631, -58.636803; Rotation: 0.000731, 0.003501, 0.030455; Go straight to the second intersection, turn left, then stop beside the first red sedan.
+13. 11964.244141, -196.041901, -58.623360; Rotation: -0.024869, 0.005254, 179.997848; Go straight and stop near the house with a swimming pool.
+14. 5566.106445, -166.188507, -58.634178; Rotation: 0.000635, -0.000031, -179.999925; Go straight to the first crossroads, turn right, then stop inside the courtyard of the second house on the left.
+15. 1386.514771, -5025.007812, -59.087067; Rotation: 0.019323, 0.003506, 178.298244; Start from the current courtyard, cross the road, and stop inside the courtyard of the house.
+16. 104.531418, -8406.035156, -58.637863; Rotation: 0.018578, 0.003516, 89.985271; Go straight along the road and stop near the STOP sign.
+17. -102.514648, -700.525391, -58.633785; Rotation: -0.007725, 0.003375, 89.992184; Make a U-turn in place, then drive to the first small red sedan.
+18. -889.678955, -12883.724609, -58.635132; Rotation: -0.002473, 0.003501, -179.999959; Go straight to the end of the road, turn left, then stop under the first big tree on the left.
+19. 8050.222168, -10485.420898, -58.631260; Rotation: -0.000034, 0.003501, 89.999979; Go straight, find the nearest pool, and stop on the road beside the pool.
+20. 5329.963867, -151.129822, -58.634800; Rotation: 0.000314, 0.003500, 0.000027; Go straight and stop near the house with two cars in the courtyard by the second T-junction.
+21. 12845.966797, 4457.175293, -58.633102; Rotation: -0.013524, 0.003784, -90.000057; Go straight and stop near the first red sedan you encounter.
+22. 12799.701172, -368.553589, -58.635700; Rotation: -0.004945, 0.021709, -90.000020; Go straight along the road and park at the entrance of the house whose courtyard has a gray car and a red car.
+23. 12846.760742, -4679.260742, -58.632843; Rotation: -0.018585, 0.000030, -89.396169; Go straight 80 meters, then turn left and go another 30 meters.
+24. 8510.066406, -12930.519531, -58.632248; Rotation: -0.013244, 0.003505, -179.998784; Go straight and stop at the entrance of the third house on the right.
+25. 980.825806, -12933.560547, -58.634804; Rotation: -0.001919, 0.003501, 179.999959; Drive the vehicle to the end of the road.
+26. -12766.083984, -11441.826172, -58.636646; Rotation: 0.009952, 0.003664, 89.999970; Go to the house with the nearest brown roof.
+27. -12768.521484, -3022.605957, -58.634399; Rotation: 0.000102, 0.003499, 89.999979; Go straight, then turn right in front of the house with a long courtyard on the right, and drive under the canopy.
+28. -17197.302734, 1509.121094, -59.064926; Rotation: 0.000000, 0.003501, 0.000000; Drive out from under the canopy and proceed to the center of the nearest intersection.
+29. -11990.169922, -102.077248, -58.621174; Rotation: -0.036835, -0.004730, -0.000488; Drive toward the nearest house with a swimming pool.
+30. -4165.120117, -101.322899, -58.638775; Rotation: 0.015914, 0.003490, -0.087341; Drive into the courtyard of the nearest house with a swimming pool.
+31. -1310.573242, -1671.571899, -59.081276; Rotation: -0.002076, 0.003618, 0.000001; Drive out of the courtyard, reach the nearest intersection, then go straight.
+32. -26.154396, 1260.859619, -58.638348; Rotation: 0.008586, 0.003485, 88.848211; Go straight along the road and stop in the courtyard of a two-story house at the end of the road.
+33. 1547.841797, 13827.283203, -59.070301; Rotation: 0.002589, 0.003517, -90.000056; Park the car in the courtyard of the house on the left.
+34. -1399.227417, 13939.813477, -59.067535; Rotation: -0.022403, 0.003478, -89.997934; Drive out of the courtyard, turn left, then stop when you reach the first small tree on the right.
+35. -7528.529297, 12736.336914, -58.640144; Rotation: 0.010211, 0.003499, 179.726574; Go straight along the road and stop beside the second utility pole on the left.
+36. -12864.984375, 10730.841797, -58.626663; Rotation: -0.026829, 0.003492, -89.996921; Make a U-turn in place, then go to the first intersection and turn left.
+37. -11530.990234, 12640.622070, -58.635647; Rotation: -0.000096, 0.003501, -179.999980; Follow the road until you reach the first red sedan along the roadside.
+38. -12797.960938, 8401.693359, -58.633919; Rotation: 0.000232, 0.003502, -90.000017; Go straight along the road and stop in front of the house with a red courtyard surface on the left.
+39. -13898.613281, 4770.419434, -59.082176; Rotation: -0.004119, 0.003497, 179.999768; Drive out of the courtyard and turn left to the nearest red sedan.
+40. -12802.338867, 3017.374512, -58.634960; Rotation: 0.000143, 0.003504, -89.999988; Follow the road, turn right at each intersection, turning right twice in total.
+41. 69.135834, 1224.963745, -58.639908; Rotation: 0.017909, 0.003497, 87.365794; Drive to the house in the nearby courtyard with red flooring and stop at its entrance.
+42. -1989.967285, 4726.318359, -179.355133; Rotation: -2.505819, -0.136932, -0.007019; Drive out of the courtyard and stop at the nearby crossroads.
+43. 114.828979, 255.117508, -58.634140; Rotation: 0.000205, 0.003500, -89.999988; Drive to the T-junction at the end of the road.
+44. 117.430649, -12822.626953, -58.626591; Rotation: 0.000014, 0.003497, 89.999979; Go straight along the road and stop beside the third car.
+45. 54.905586, -9894.159180, -58.634598; Rotation: 0.012820, 0.003508, 88.551024; Go to the nearest house whose backyard has a swimming pool and stop inside its courtyard.
+46. 12732.248047, 7569.546387, -58.639019; Rotation: 0.009030, 0.003505, 90.000269; Go straight, turn right at the intersection, and stop beside the trash can.
+47. 10128.823242, 12733.178711, -58.624935; Rotation: -0.039827, 0.003492, -178.901832; Go straight and park in the courtyard of the first house on the left.
+48. -2202.428223, 0.293046, -58.641869; Rotation: 0.024452, 0.003521, 0.000024; Go straight and stop in the courtyard of the second house on the left.
+49. 0.610548, -1811.321045, -58.637695; Rotation: 0.010894, 0.003503, 89.995208; Go straight and stop at the entrance of the first house on the right.
+50. -4284.990723, -127.535652, -58.637474; Rotation: 0.001749, 0.003502, 179.803502; Go straight and stop in the courtyard of the second house on the right.
+51. -6352.852051, -1008.817200, -59.131889; Rotation: 0.045687, 0.005130, 90.001130; Start from the courtyard and stop in the courtyard of the first house on the right.
+52. -10742.625000, -100.211845, -58.642303; Rotation: 0.019172, 0.003500, 179.999385; Go to the T-junction, turn right, then go 10 meters.
+53. -1185.028076, -1794.552979, -59.080250; Rotation: -0.000246, 0.003428, -0.000000; Drive the car out of the courtyard and pass through the intersection.
+54. -3795.885498, -92.306290, -58.630253; Rotation: -0.020634, 0.003498, 0.001415; Go to the intersection, turn left, and stop in the courtyard of the first house on the left.
+55. -1199.687866, -1710.382446, -59.077888; Rotation: 0.000089, 0.003503, 0.000000; Drive out of the courtyard, turn left, and keep going.
+56. 80.814415, -5528.015137, -58.635521; Rotation: 0.000034, 0.003496, -89.999988; Go straight and stop in the courtyard on the right.
+57. 984.009827, -8392.947266, -59.080482; Rotation: -0.000096, 0.003498, -179.999980; Drive out of the courtyard, turn right, reach the T-junction, turn left, and go a short distance.
+58. -1164.138428, -12865.515625, -58.635670; Rotation: 0.000041, 0.003501, -179.999980; Go to the courtyard of the house at the end of the road.
+59. -12733.424805, -9673.386719, -58.627838; Rotation: -0.004761, 0.000700, 90.000008; Stop near the nearest swimming pool.
+60. -4927.320312, -148.287994, -58.629524; Rotation: -0.000246, 0.003501, 0.000001; Stop at the entrance of the house with two red sedans nearby.
+61. 10.408628, 1660.012451, -58.629345; Rotation: -0.026706, 0.002839, 89.845362; Make a U-turn and drive through the intersection.
+62. 11.007348, -1258.925049, -58.638359; Rotation: 0.009064, 0.003508, -89.990890; Make a U-turn, then turn left at the intersection.
+63. 1396.981567, -89.564415, -58.634590; Rotation: -0.000061, 0.003500, 0.190066; Make a U-turn, then turn right and drive through the intersection.
+64. 100.419533, -1437.484497, -58.635406; Rotation: 0.001728, 0.003503, -89.999988; Go to the nearest red sedan ahead.
+65. 102.168427, -9885.977539, -58.636379; Rotation: 0.000458, 0.003530, -89.999988; Go straight, turn right at the intersection, find the nearest red car, and stop beside it.
+66. 6344.479980, -12881.074219, -58.635746; Rotation: -0.000000, 0.003501, -0.523468; Park in the yard of a house near the intersection where the angle between the building and the road forms an angle
+67. 4904.843262, -11940.081055, -58.636360; Rotation: -0.000061, 0.003701, -89.999988; Drive across the road.
+68. 4900.882812, -14123.896484, -59.071297; Rotation: 0.000096, 0.003501, 89.999969; Drive out of the courtyard and find the nearest red car on the right.
+69. 1262.191895, -12965.438477, -58.640522; Rotation: 0.016317, 0.003504, 179.999768; Go straight, turn left at the intersection, and keep going until the next intersection.
+70. 34.595757, -4050.782715, -58.640247; Rotation: 0.025900, 0.003441, 90.018771; Go straight and stop next to the STOP sign.
+71. 33.337585, -1199.045166, -58.639549; Rotation: 0.021891, 0.003503, 90.015505; Go to the T-junction ahead and stop in the middle.
+72. 27.073124, 12736.756836, -58.634766; Rotation: -0.000034, 0.003502, -0.000000; Go straight, find the nearest trash can, and stop beside it.
+73. 10767.833984, 12738.150391, -58.636200; Rotation: -0.000061, 0.003501, 0.004894; Find the nearest manhole cover and stop beside it.
+74. 12822.092773, 10718.614258, -58.631741; Rotation: -0.012424, 0.003500, -90.001390; Find the nearest red car ahead and stop beside it.
+75. 12822.138672, 5152.490234, -58.630848; Rotation: -0.023496, 0.003493, -89.996707; Turn left at the intersection ahead, then continue forward.
+76. 10812.369141, -63.895615, -58.624226; Rotation: -0.000096, 0.003501, -179.999959; Go straight and stop beside the nearest swimming pool.
+77. 6369.912109, -64.415833, -58.628731; Rotation: -0.000061, 0.003504, -179.999631; Drive to the intersection and stop in the middle.
+78. 6448.217773, -1270.452271, -59.074265; Rotation: -0.026003, 0.003493, 89.998571; Drive onto the road on the left side of the vehicle.
+79. 8045.151367, -4043.144531, -58.639854; Rotation: 0.018817, 0.003500, -89.982208; Stop beside the second gray car ahead.
+80. 8046.575195, -7004.728516, -58.634293; Rotation: 0.000212, 0.003501, -89.977388; Stop in front of the red car ahead.
+81. 8026.353516, -11451.289062, -58.636421; Rotation: -0.000184, 0.011379, -90.015551; Stop inside the courtyard of the house ahead.
+82. 6369.448242, -14624.371094, -59.070950; Rotation: -0.000184, 0.003502, 90.000008; Drive out of the courtyard and stop inside the T-junction.
+83. 9111.257812, -12864.025391, -58.634747; Rotation: -0.012294, 0.003502, 0.000411; Follow the road straight and find the next intersection.
+84. 12835.325195, -1108.896484, -58.641552; Rotation: 0.022799, 0.003514, 90.128069; Turn right and stop beside the first red car.
+85. 5613.786133, -141.999054, -58.629044; Rotation: -0.001072, 0.001441, -179.999980; Stop inside the courtyard to the front-right of the crossroads.
+86. -1.940463, -192.985123, -58.632206; Rotation: 0.001045, 0.003501, 90.000017; Turn right in place and then go to the end.
+87. -12798.732422, 385.952393, -58.631683; Rotation: -0.021877, 0.002308, 90.003410; Stop under the canopy in the courtyard on the right.
+88. -16554.515625, 1507.151733, -59.066940; Rotation: 0.000000, 0.003502, 0.000000; Drive the car onto the road.
+89. -12756.219727, 1507.800049, -58.624260; Rotation: 0.000041, 0.003501, -0.000000; Make a U-turn in place and drive back to the canopy.
+90. -17090.130859, 1506.830444, -59.081799; Rotation: 0.042340, 0.003526, 0.004777; Drive out of the courtyard, turn right, and go straight.
+91. -12872.740234, 2662.885742, -58.636696; Rotation: 0.002261, 0.003503, 87.595178; Stop at the entrance of the house with red floor tiles in a nearby courtyard.
+92. -13858.843750, 4966.924805, -59.067760; Rotation: -0.000854, 0.003506, -0.000031; Stop beside the car in the courtyard across the road.
+93. -11488.666016, 4990.878418, -101.030006; Rotation: -5.026240, 0.149933, 178.385215; Drive out of the courtyard, turn left, and keep going.
+94. -12771.482422, 8289.570312, -58.637299; Rotation: 0.002268, 0.003498, 90.272436; Keep driving along the road.
+95. -8838.709961, 12738.717773, -58.628880; Rotation: -0.000423, 0.003202, 0.000001; Stop beside the nearest red car ahead.
+96. -3291.396240, 12739.916992, -58.633553; Rotation: -0.000034, 0.003501, 0.003173; Go to the intersection, turn left, then go to the next intersection.
+97. 58.288956, 2854.325684, -58.633785; Rotation: 0.001229, 0.003500, -89.999988; Make a U-turn in place, then go to the nearest red car ahead.
+98. 57.777523, 6103.926270, -58.623875; Rotation: -0.052640, 0.003470, 90.005070; Go to the T-junction, turn left, then go straight.
+99. 1278.805908, 12681.530273, -58.641827; Rotation: 0.021235, 0.003516, -179.998019; Turn right at the intersection ahead and stop beside the first red car.
+100. 42.157253, 7264.507324, -58.631294; Rotation: -0.023776, 0.003503, 90.002424; Find the nearest red car around you and stop beside it.
+101. -8438.028320, -94.965652, -58.633732; Rotation: 0.025839, 0.004023, 0.001266; Find the nearest swimming pool ahead.
+102. -4615.231445, -94.297501, -58.631168; Rotation: -0.025852, 0.003447, 179.982972; Stop beside the nearest car around you.
+103. -2139.687256, -94.193108, -58.632694; Rotation: -0.004795, 0.003496, 0.000008; Stop beside the car behind you.
+104. -3458.600342, -94.378891, -58.635365; Rotation: -0.000096, 0.003501, -179.999980; Go straight to the end of the road, then turn left.
+105. -12746.945312, 385.003784, -58.635681; Rotation: -0.005614, 0.003445, -89.999989; Stop beside the big tree on the right ahead.
+106. -12743.911133, -8303.427734, -58.636391; Rotation: 0.000704, 0.003501, -89.993333; Turn right at the intersection ahead and keep going.
+107. -10739.790039, -12822.200195, -58.640663; Rotation: 0.023906, 0.003521, -1.121185; Stop inside the T-junction ahead.
+108. 26.743195, -11688.007812, -58.623661; Rotation: -0.026890, 0.003492, 89.907212; Go straight and stop next to the STOP sign.
+109. 41.021530, -1230.863037, -58.631916; Rotation: -0.012964, 0.003499, 89.916678; Turn right at the intersection and stop beside the first car you see.
+110. -4574.397461, -135.733582, -58.632381; Rotation: -0.019377, 0.003537, -179.948767; Make a U-turn in place and return to the center of the crossroads.
+111. 8059.365723, -1241.439819, -58.638035; Rotation: 0.010320, 0.003498, 90.009910; Turn right ahead and find the first red car.
+112. 7801.265625, -124.670387, -58.634407; Rotation: -0.011564, 0.003504, 0.003909; Stop beside the red car ahead on the left.
+113. 12831.003906, -2252.938477, -58.641720; Rotation: 0.018947, 0.003495, -90.009707; Stop beside the red car ahead on the road.
+114. 12831.217773, -6671.457520, -58.636562; Rotation: 0.002008, 0.003193, -89.894489; Stop inside the courtyard on the right.

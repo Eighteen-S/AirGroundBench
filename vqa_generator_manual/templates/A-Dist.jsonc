@@ -1,0 +1,44 @@
+[
+  {
+
+    "id": "A-Dist_S1",
+    "difficulty": "easy",
+    "objects": { "obj0": { "label": "A" } },
+    "compute": { "res": "choices['tdir_a']" },
+    "questions": [
+      "From the UGV's own perspective and forward heading, what is the relative bearing of the object marked with a {obj0.uav_mark} box?",
+      "Considering the UGV's current orientation, in which direction is the {obj0.uav_mark}-boxed object located relative to the ground vehicle?",
+      "From the ground vehicle's (UGV's) viewpoint, in what direction does the {obj0.uav_mark}-marked object appear?"
+    ],
+    "options": [
+      [
+        ["Straight ahead", "Directly behind", "To the left", "To the right"],
+        ["In front of the UGV", "Behind the UGV", "On the left side of the UGV", "On the right side of the UGV"],
+        ["Forward direction from UGV", "Rear direction from UGV", "Left side of UGV", "Right side of UGV"]
+      ]
+    ],
+    "answer": [ "res == 'straight_ahead'", "res == 'directly_behind'", "res == 'to_the_left'", "res == 'to_the_right'" ]
+  },
+  {
+
+    "id": "A-Dist_S2",
+    "difficulty": "easy",
+    "objects": { "obj0": { "label": "A" } },
+    "compute": { "res": "choices['closer_a']" },
+    "questions": [
+      "Considering the relative positions of the UAV and UGV, which agent is physically closer to the target object marked with a {obj0.uav_mark} box?",
+      "Between the UAV (aerial drone) and the UGV (ground vehicle), which one is located nearer to the {obj0.uav_mark}-boxed object?",
+      "Looking at both images, which vehicle—the UAV (aerial) or the UGV (ground)—is at a shorter physical distance from the object in the {obj0.uav_mark} box?"
+    ],
+    "options": [
+      [
+        ["The UAV is closer", "The UGV is closer"],
+        ["The aerial drone (UAV) is nearer", "The ground vehicle (UGV) is nearer"],
+        ["UAV has shorter distance to the object", "UGV has shorter distance to the object"]
+      ],
+      ["They are at an equal distance", "Both agents are approximately equidistant", "The distances are roughly the same"],
+      ["The distance cannot be determined from these views", "Cannot be determined", "Insufficient information"]
+    ],
+    "answer": [ "res == 'UAV'", "res == 'UGV'", "res == 'approximately_equal'", "res == 'cannot_determine'" ]
+  }
+]

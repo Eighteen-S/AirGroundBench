@@ -1,0 +1,7 @@
+airsim
+httpx
+numpy
+openai
+opencv-python
+Pillow
+scipy

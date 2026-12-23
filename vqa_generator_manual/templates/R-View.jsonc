@@ -1,0 +1,48 @@
+[
+  {
+
+    "id": "R-View_S1",
+    "difficulty": "easy",
+    "objects": { "obj0": { "label": "A" }, "obj1": { "label": "B" } },
+    "compute": { "res": "choices['lr_ab']" },
+    "questions": [
+      "From the UAV's aerial perspective in Image 1, what is the horizontal relative position of object {obj1.uav_mark} compared to object {obj0.ugv_mark}?",
+      "Identify the lateral placement of {obj1.uav_mark} relative to {obj0.ugv_mark} as seen from the UAV overhead view.",
+      "Looking at Image 1 from above, on which side of the {obj0.ugv_mark}-boxed object is the {obj1.uav_mark}-boxed object located horizontally?"
+    ],
+    "options": [
+      [
+        ["To the right of {obj0.ugv_mark}", "To the left of {obj0.ugv_mark}"],
+        ["{obj1.ugv_mark} is to the right of {obj0.ugv_mark}", "{obj1.ugv_mark} is to the left of {obj0.ugv_mark}"],
+        ["Right side of {obj0.ugv_mark}", "Left side of {obj0.ugv_mark}"]
+      ],
+      ["Approximately aligned laterally", "Both objects are roughly side-by-side", "No clear lateral offset"],
+      ["Indeterminable", "Cannot be determined", "Insufficient information from this view"]
+    ],
+
+    "answer": [ "res == 'left'", "res == 'right'", "res == 'aligned'", "res == 'cannot_determine'" ]
+  },
+  {
+
+    "id": "R-View_S2",
+    "difficulty": "easy",
+    "objects": { "obj0": { "label": "A" }, "obj1": { "label": "B" } },
+    "compute": { "res": "choices['fb_ab']" },
+    "questions": [
+      "Relative to the UAV's current heading and the position of {obj0.ugv_mark}, is the object {obj1.uav_mark} located in front or behind?",
+      "Determine the longitudinal relative position of {obj1.uav_mark} compared to {obj0.ugv_mark} from the UAV's aerial perspective.",
+      "In Image 1, along the UAV's forward direction, does {obj1.uav_mark} appear further ahead or further behind than {obj0.ugv_mark}?"
+    ],
+    "options": [
+      [
+        ["Behind {obj0.ugv_mark}", "In front of {obj0.ugv_mark}"],
+        ["{obj1.ugv_mark} is behind {obj0.ugv_mark}", "{obj1.ugv_mark} is ahead of {obj0.ugv_mark}"],
+        ["Further backward than {obj0.ugv_mark}", "Further forward than {obj0.ugv_mark}"]
+      ],
+      ["Directly aligned longitudinally", "At approximately the same forward position", "No clear front-back offset"],
+      ["Unknown", "Cannot be determined", "Insufficient information"]
+    ],
+
+    "answer": [ "res == 'in_front'", "res == 'behind'", "res == 'aligned'", "res == 'cannot_determine'" ]
+  }
+]

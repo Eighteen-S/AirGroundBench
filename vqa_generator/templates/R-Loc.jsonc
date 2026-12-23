@@ -1,0 +1,135 @@
+[
+
+  {
+    "id": "R-Loc_GL",
+    "difficulty": "medium",
+    "objects": { "obj0": { "pool": "uav_objects" }, "obj1": { "pool": "ugv_objects" } },
+    "filters": [],
+    "compute": {
+      "dist": "signed_distance_to_line(ugv, obj0, obj1)",
+      "result": "classify_value(dist, [-2, 2], ['right', 'on_line', 'left'])"
+    },
+    "questions": [
+      "Combining aerial and ground perspectives, if you stand at the center of the {obj0.uav_mark} box facing the center of the {obj1.ugv_mark} box, on which side of the line connecting their centers is the UGV?",
+      "Using both UAV and UGV views, if you look from the center of the {obj0.uav_mark} box towards the center of the {obj1.ugv_mark} box, is the ground vehicle on the left or right side of the line connecting these centers?",
+      "From above, standing at the center of {obj0.uav_mark} and looking toward the center of {obj1.ugv_mark}, is the UGV to your left, right, or on the connecting line?"
+    ],
+    "options": [
+      [
+        [
+          "On the left side of the line",
+          "On the right side of the line",
+          "On (or very close to) the line",
+          "Cannot be determined"
+        ],
+        [
+          "Left of the connecting line",
+          "Right of the connecting line",
+          "On the connecting line",
+          "Insufficient information"
+        ],
+        ["To the left", "To the right", "Directly on the line", "Unable to determine"]
+      ]
+    ],
+    "answer": ["result=='left'", "result=='right'", "result=='on_line'", "False"]
+  },
+
+  {
+    "id": "R-Loc_GA",
+    "difficulty": "hard",
+    "objects": {
+      "obj0": { "pool": "uav_objects" },
+      "obj1": { "pool": "ugv_objects" },
+      "obj2": { "pool": "uav_objects" }
+    },
+    "filters": [],
+    "compute": { "result": "point_in_triangle(ugv, obj0, obj1, obj2, threshold=1)" },
+    "questions": [
+      "Combining aerial and ground views, is the UGV inside, outside, or on the boundary of the triangle formed by the centers of {obj0.uav_mark}, {obj1.ugv_mark}, and {obj2.uav_mark}?",
+      "Using both perspectives, determine if the ground vehicle is within the triangular region defined by the centers of objects {obj0.uav_mark}, {obj1.ugv_mark}, and {obj2.uav_mark}.",
+      "From above, considering the triangle formed by the centers of {obj0.uav_mark}, {obj1.ugv_mark}, and {obj2.uav_mark}, is the UGV located inside, outside, or at the edge of that triangle?"
+    ],
+    "options": [
+      [
+        [
+          "Inside the triangular region",
+          "Outside the triangular region",
+          "On (or very close to) the boundary",
+          "Cannot be determined"
+        ],
+        ["Within the triangle", "Outside the triangle", "On the edge of the triangle", "Insufficient information"],
+        ["Inside", "Outside", "On the boundary", "Unable to determine"]
+      ]
+    ],
+    "answer": ["result=='inside'", "result=='outside'", "result=='on_edge'", "False"]
+  },
+
+  {
+    "id": "R-Loc_UL",
+    "difficulty": "medium",
+    "objects": { "obj0": { "pool": "ugv_objects" }, "obj1": { "pool": "uav_objects" } },
+    "filters": [],
+    "compute": {
+      "dist": "signed_distance_to_line(uav, obj0, obj1)",
+      "result": "classify_value(dist, [-2, 2], ['right', 'on_line', 'left'])"
+    },
+    "questions": [
+      "Combining aerial and ground perspectives, if you stand at the center of the {obj0.ugv_mark} box facing the center of the {obj1.uav_mark} box, on which side of the line connecting their centers is the UAV hovering?",
+      "Using both UAV and UGV views, if you look from the center of the {obj0.ugv_mark} box towards the center of the {obj1.uav_mark} box, is the aerial vehicle on the left or right side of the line connecting these centers?",
+      "From above, standing at the center of {obj0.ugv_mark} and looking toward the center of {obj1.uav_mark}, is the UAV to your left, right, or directly above the connecting line?"
+    ],
+    "options": [
+      [
+        [
+          "On the left side of the line",
+          "On the right side of the line",
+          "Directly above the line (or very close)",
+          "Cannot be determined"
+        ],
+        [
+          "Left of the connecting line",
+          "Right of the connecting line",
+          "Above the connecting line",
+          "Insufficient information"
+        ],
+        ["To the left", "To the right", "Directly above the line", "Unable to determine"]
+      ]
+    ],
+    "answer": ["result=='left'", "result=='right'", "result=='on_line'", "False"]
+  },
+
+  {
+    "id": "R-Loc_UA",
+    "difficulty": "hard",
+    "objects": {
+      "obj0": { "pool": "ugv_objects" },
+      "obj1": { "pool": "uav_objects" },
+      "obj2": { "pool": "ugv_objects" }
+    },
+    "filters": [],
+    "compute": { "result": "point_in_triangle(uav, obj0, obj1, obj2, threshold=1)" },
+    "questions": [
+      "Combining aerial and ground views, is the UAV hovering inside, outside, or above the boundary of the triangle formed by the centers of {obj0.ugv_mark}, {obj1.uav_mark}, and {obj2.ugv_mark}?",
+      "Using both perspectives, determine if the aerial vehicle is above the triangular region defined by the centers of objects {obj0.ugv_mark}, {obj1.uav_mark}, and {obj2.ugv_mark}.",
+      "From above, considering the triangle formed by the centers of {obj0.ugv_mark}, {obj1.uav_mark}, and {obj2.ugv_mark}, is the UAV located inside, outside, or at the edge of that triangle?"
+    ],
+    "options": [
+      [
+        [
+          "Above the triangular region",
+          "Outside the triangular region",
+          "Above the boundary (or very close)",
+          "Cannot be determined"
+        ],
+        [
+          "Within the triangle airspace",
+          "Outside the triangle",
+          "Above the edge of the triangle",
+          "Insufficient information"
+        ],
+        ["Inside", "Outside", "On the boundary", "Unable to determine"]
+      ]
+    ],
+    "answer": ["result=='inside'", "result=='outside'", "result=='on_edge'", "False"]
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+
+    "id": "R-Loc_S1",
+    "difficulty": "medium",
+    "objects": { "obj0": { "label": "A" }, "obj1": { "label": "B" }, "obj2": { "label": "C" } },
+    "compute": { "res": "choices['loc_ab_line']" },
+    "questions": [
+      "In the aerial perspective (Image 1), what is the spatial position of target {obj2.uav_mark} relative to the theoretical line connecting {obj0.uav_mark} and {obj1.uav_mark} (standing at A facing B)?",
+      "Determine if the object marked with {obj2.uav_mark} lies to the left or right of the line segment from {obj0.uav_mark} to {obj1.uav_mark} (in the direction A→B).",
+      "Looking at Image 1 from above, on which side of the imaginary line drawn from {obj0.uav_mark} toward {obj1.uav_mark} is the {obj2.uav_mark}-boxed object located?"
+    ],
+    "options": [
+      [
+        ["To the left of the A→B line", "To the right of the A→B line"],
+        ["On the left side of the {obj0.uav_mark}–{obj1.uav_mark} line", "On the right side of the {obj0.uav_mark}–{obj1.uav_mark} line"],
+        ["Left of the connecting line", "Right of the connecting line"]
+      ],
+      ["Directly on the line segment", "Approximately on the line between the two objects", "Along the line connecting them"],
+      ["Cannot be determined", "Insufficient information from this view", "Hard to judge from this angle"]
+    ],
+    "answer": [ "res == 'left_of_line'", "res == 'right_of_line'", "res == 'on_the_line'", "res == 'cannot_determine'" ]
+  },
+  {
+
+    "id": "R-Loc_S2",
+    "difficulty": "medium",
+    "objects": { "obj0": { "label": "A" }, "obj1": { "label": "B" }, "obj2": { "label": "C" } },
+    "compute": { "res": "choices['loc_abc_tri']" },
+    "questions": [
+      "Based on the relative alignment in Image 1, is the UGV located within the interior region or the exterior region of the triangle defined by vertices {obj0.uav_mark}, {obj1.uav_mark}, and {obj2.uav_mark}?",
+      "Evaluate the UGV's position: does it fall inside the triangular boundary formed by {obj0.uav_mark}, {obj1.uav_mark}, and {obj2.uav_mark}?",
+      "From the aerial view in Image 1, is the ground vehicle (UGV) positioned inside or outside the triangle whose corners are the {obj0.uav_mark}, {obj1.uav_mark}, and {obj2.uav_mark} marked objects?"
+    ],
+    "options": [
+      [
+        ["Inside the triangular area", "Outside the triangular area"],
+        ["Within the triangle formed by the three objects", "Outside the triangle formed by the three objects"],
+        ["The UGV is inside the triangle", "The UGV is outside the triangle"]
+      ],
+      ["On the boundary of the triangular region", "On the edge of the triangle", "Approximately on one of the triangle's sides"],
+      ["Indeterminable from this angle", "Cannot be determined", "Insufficient information"]
+    ],
+
+    "answer": [ "res == 'inside'", "res == 'outside'", "res == 'on_boundary'", "res == 'cannot_determine'" ]
+  }
+]

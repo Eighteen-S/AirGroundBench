@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eval System - Human Mode</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container" id="app">
+
+        <header class="top-bar">
+            <div class="brand">
+                <span class="title">Human Evaluator</span>
+                <span id="connection-status" class="status-dot" title="Connecting...">●</span>
+            </div>
+
+            <div class="nav-controls">
+                <span class="nav-label">Answered: </span>
+                <span id="count-answered" class="nav-text">0</span>
+                <span class="nav-divider">|</span>
+                <span class="nav-label">Remaining: </span>
+                <span id="count-remaining" class="nav-text">0</span>
+            </div>
+        </header>
+
+        <main class="main-content" id="main-ui">
+
+            <div class="image-column">
+                <div class="view-panel top-panel">
+                    <div class="view-label">UAV</div>
+                    <div class="canvas-wrapper">
+                        <img id="img-uav" src="" alt="UAV Image">
+                    </div>
+                </div>
+                <div class="view-panel bottom-panel">
+                    <div class="view-label">UGV</div>
+                     <div class="canvas-wrapper">
+                        <img id="img-ugv" src="" alt="UGV Image">
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-column">
+                <div class="info-header">
+                    <div class="info-row">
+                        <span class="label">ID:</span>
+                        <span id="item-id" class="value copyable">-</span>
+                    </div>
+                </div>
+
+                <div class="qa-section">
+                    <div class="section-label">Question</div>
+                    <div id="question-text" class="question-text">-</div>
+                </div>
+
+                <div class="qa-section">
+                    <div class="section-label">Select Answer</div>
+                    <div id="options-list" class="options-list">
+
+                    </div>
+                </div>
+
+                <div class="action-section">
+
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
